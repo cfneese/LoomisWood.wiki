@@ -9,4 +9,4 @@ The default location of the Igor Pro User Files folder is:
     /Users/*user*/Documents/WaveMetrics/Igor Pro 7 User Files
 
   Windows:
-    C:\Users\ *user*\Documents\WaveMetrics\Igor Pro 7 User Files
+    C:\Users\\*user*\Documents\WaveMetrics\Igor Pro 7 User Files
