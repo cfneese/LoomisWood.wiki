@@ -857,59 +857,26 @@ Key      | Command
 ---------|-----------------------------------------
 Enter    | Assign Line Enter assigns the current line to the current series.  There is no menu command corresponding to this action.
 Delete (Ctrl-Backspace) | Unassign Line (From Current Series) Delete unassigns the current line from the current series.  There is no menu command corresponding to this action.
+Backspace| Reserved
+Home     | Reserved
+End      | Reserved
+Up       | Move Cursor Up
+Down     | Move Cursor Down
+Left     | Move Cursor Left
+Right    | Move Cursor Right
 
-<p class=Subtopic>Backspace                                            
-    Reserved
+The cursor can also be moved by single-clicking a line with the mouse.
 
-<p class=Subtopic>Home                                                   
-    Reserved
+PageUp/PageDn | Scroll Up/Down
 
-<p class=Subtopic>End                                                      
-    Reserved
+The graph can also be scrolled using the **Change M-axis Scaling...** (F7) command.
 
-<p class=Subtopic>Up                                                        
-    Move
-Cursor Up
+K        | Toggle Loomis-Wood Fit Flag
+U        | Toggle Upper State Fit Flag
+L        | Toggle Lower State Fit Flag
 
-<p class=Subtopic>Down                                                   
-    Move
-Cursor Down
-
-<p class=Subtopic>Left                                                      
-    Move
-Cursor Left
-
-<p class=Subtopic>Right                                                    
-    Move
-Cursor Right
-
-The
-cursor can also be moved by single-clicking a line with the mouse.
-
-<p class=Subtopic>PageUp/PageDn                                   
-    Scroll
-Up/Down
-
-The
-graph can also be scrolled using the **Change M-axis Scaling...** (F7)
-command.
-
-<p class=Subtopic>K                                                          
-    Toggle
-Loomis-Wood Fit Flag
-
-<p class=Subtopic>U                                                          
-    Toggle
-Upper State Fit Flag
-
-<p class=Subtopic>L                                                          
-    Toggle
-Lower State Fit Flag
-
-The
-Loomis-Wood fit Flag determines whether the add-in uses a line in a fit or
-not.   The other two fit flags are
-provided for external use.   There are no
+The Loomis-Wood fit Flag determines whether the add-in uses a line in a fit or
+not.   The other two fit flags are provided for external use.   There are no
 menu commands corresponding to K, U, or L but the flags can also be toggled
 with the listbox in the control bar of a Loomis-Wood plot.
 
