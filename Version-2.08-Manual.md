@@ -288,13 +288,10 @@ In particular, each plot has a wave named BandCoeff that contains the rotational
 A Loomis-Wood folder can contain multiple Loomis-Wood folders so that different plots of the same
 data set can be shown concurrently.   Four dependency formulas keep the data in the Loomis-Wood plot folder synchronized so that the display is accurate:
 
-`BandCoeffUpdate := DoBandCoeffUpdate(BandCoeff)
-
-TriangleUpdate := DoTriangleUpdate(Line_LWm,::Lines:Assignments, ::Series:Color, ::Series:Shape, StartM, EndM, Zoom)
-
-SeriesOrder := DoSeriesOrderUpdate(::Series:Order, CurrentSeries)
-
-SeriesNameUpdate := DoSeriesNameUpdate(::Series:Name, CurrentSeries)`
+	BandCoeffUpdate := DoBandCoeffUpdate(BandCoeff)
+	TriangleUpdate := DoTriangleUpdate(Line_LWm,::Lines:Assignments, ::Series:Color, ::Series:Shape, StartM, EndM, Zoom)
+	SeriesOrder := DoSeriesOrderUpdate(::Series:Order, CurrentSeries)
+	SeriesNameUpdate := DoSeriesNameUpdate(::Series:Name, CurrentSeries)`
 
 The use of dependencies to keep the Loomis-Wood plot accurate is important, since the
 data that trigger these dependencies are not necessarily changed programmatically.
@@ -1422,5 +1419,3 @@ J. F. Scott and K. Narahari Rao _J. Mol. Spectrosc._ 20, 461-463 (1966).
 
 Brenda P. Winnewisser, Jürgen Reinstädtler, Koichi M. T. Yamada , and Jörg Behrend, 
 _J. Mol. Spectrosc._ 136, 12 (1989)
-
-
