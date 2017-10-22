@@ -17,19 +17,19 @@ http://fermi.uchicago.edu/freeware/LoomisWood.shtml
 - [Theory](#theory)
 - [License](#license)
 - [Features](#features)
-- [System Requirements](#features)
+- [System Requirements](#system-requirements)
 - [Upgrading](#upgrading)
-- [Getting Started with the Add-In]
-- [Working with Band Heads]
-- [How It Works]
-- [Troubleshooting]
-- [Menu/Command Reference]
-- [Keyboard Reference]
-- [Function Reference]
-- [Structures]
-- [Customization]
-- [Revision List]
-- [To Do List]
+- [Getting Started with the Add-In](#getting-started-with-the-add-in)
+- [Working with Band Heads](#working-with-band-heads)
+- [How It Works](#how-it-works)
+- [Troubleshooting](#troubleshooting)
+- [Menu/Command Reference](#menu/command-reference)
+- [Keyboard Reference](#keyboard-reference)
+- [Function Reference](#function-reference)
+- [Structures](#structures)
+- [Customization](#customization)
+- [Revision List](#revision-list)
+- [To Do List](#to-do-list)
 - [References](#references)
 
 ## Theory
@@ -119,83 +119,54 @@ update.  The author will try to note any upgrades that require this procedure he
 1. Copy the "LoomisWood.ipf" procedure file to the "User Procedures" subfolder of the IGOR program folder.
 The path for the "User Procedures" folder is typically "C:\Program Files\WaveMetrics\Igor Pro Folder\User Procedures" for a Windows PC.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman";
-color:black'>2.<span style='mso-tab-count:1'>     </span>Load/Create a line
-list of your data in Igor.<span style='mso-spacerun:yes'>  </span>(A sample
-experiment, “ethylene-lw.pxp”, which includes a spectrum and line list of
-ethylene from HITRAN is provided with the add-in.)<span
-style='mso-spacerun:yes'>  </span>The Add-In requires a listing of line-center
-frequencies contained in a single 1D wave.<span style='mso-spacerun:yes'> 
-</span>A listing of line intensities and/or line widths is optional.<span
-style='mso-spacerun:yes'>  </span>If provided, these lists should be contained
-in separate 1D waves.<span style='mso-spacerun:yes'>  </span>The intensity wave
-should reflect absorption not transmission.<span style='mso-spacerun:yes'> 
-</span>Also, the values in the intensity wave should all be positive.<o:p></o:p></span></p>
+2. Load/Create a line list of your data in Igor.
+(A sample experiment, "ethylene-lw.pxp", which includes a spectrum and line list of
+ethylene from HITRAN is provided with the add-in.)
+The Add-In requires a listing of line-center frequencies contained in a single 1D wave.
+A listing of line intensities and/or line widths is optional.
+If provided, these lists should be contained in separate 1D waves.
+The intensity wave should reflect absorption not transmission.
+Also, the values in the intensity wave should all be positive.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman";
-color:black'>3.<span style='mso-tab-count:1'>     </span>Open the procedure
-window of your IGOR experiment.<span style='mso-spacerun:yes'>  </span>(Press
-Ctrl-M.)<span style='mso-spacerun:yes'>  </span>Add the line <o:p></o:p></span></p>
+3. Open the procedure window of your IGOR experiment. (Press Ctrl-M.)
+Add the line
 
-<p class=CodeIndented>#include &quot;LoomisWood&quot; </p>
+`#include "LoomisWood"` 
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>to the
-top of the procedure window.<span style='mso-spacerun:yes'>  </span>This will
-create the <b>Loomis-Wood</b> menu and make available all of the procedures
-associated with this add-in.<o:p></o:p></span></p>
+to the top of the procedure window.
+This will create the *Loomis-Wood* menu and make available all of the procedures associated with this add-in.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>4.<span
-style='mso-tab-count:1'>     </span>Create a Loomis-Wood data set by selecting <b>Loomis-Wood
-| Data Sets | Create a New Loomis-Wood Data Set...</b>.<span
-style='mso-spacerun:yes'>  </span>A dialog box will ask you for the name of the
-new folder, then a second dialog box will ask you to select the waves of your
-line listing.<span style='mso-spacerun:yes'>  </span>You can choose _constant_
-if you do not have waves with line widths and/or line intensities.<span
-style='mso-spacerun:yes'>  </span>You can work with multiple data sets in the
-same Igor Experiment by creating multiple Loomis-Wood folders.<o:p></o:p></span></p>
+4. Create a Loomis-Wood data set by selecting *Loomis-Wood | Data Sets | Create a New Loomis-Wood Data Set...*.
+A dialog box will ask you for the name of the new folder, then a second dialog box will ask you to select the waves of your line listing.
+You can choose \_constant\_ if you do not have waves with line widths and/or line intensities.
+You can work with multiple data sets in the same Igor Experiment by creating multiple Loomis-Wood folders.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>5.<span
-style='mso-tab-count:1'>     </span>A Loomis-Wood plot named &quot;Plot0&quot;
-will be created automatically.<span style='mso-spacerun:yes'>  </span>You can
-create multiple Loomis-Wood plots for the same Loomis-Wood folder by selecting <b>Loomis-Wood
-| Plots | Create a New Loomis-Wood Plot...</b><span style='mso-spacerun:yes'> 
-</span>A dialog box will ask you for the Loomis-Wood folder containing the data
-for the plot, and a name for the subfolder that will contain data specific to
-the new Loomis-Wood plot.<o:p></o:p></span></p>
+5. A Loomis-Wood plot named "Plot0" will be created automatically.
+You can create multiple Loomis-Wood plots for the same Loomis-Wood folder by selecting
+*Loomis-Wood| Plots | Create a New Loomis-Wood Plot...*
+A dialog box will ask you for the Loomis-Wood folder containing the data for the plot, and a name for the subfolder that will contain data specific to the new Loomis-Wood plot.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>6.<span
-style='mso-tab-count:1'>     </span>In the new plot you will see the lines from
-your data set represented as triangles.<span style='mso-spacerun:yes'> 
-</span>The height and width of these shapes will reflect the relative line
-intensities and the line widths of your data set.<span
-style='mso-spacerun:yes'>  </span>There is a cursor that you can move from line
-to line using the arrow keys.<span style='mso-spacerun:yes'>  </span>If you
-click on a single line, the cursor will jump to that line. At the top of the
-plot the details of the currently selected line are displayed.<span
-style='mso-spacerun:yes'>  </span>You can use the PageUp and PageDn keys to
-scroll the plot up or down to the region of interest.<o:p></o:p></span></p>
+6. In the new plot you will see the lines from your data set represented as triangles.
+The height and width of these shapes will reflect the relative line intensities and the line widths of your data set.
+There is a cursor that you can move from line to line using the arrow keys.
+If you click on a single line, the cursor will jump to that line. At the top of the
+plot the details of the currently selected line are displayed.
+You can use the PageUp and PageDn keys to scroll the plot up or down to the region of interest.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>7.<span
-style='mso-tab-count:1'>     </span>Edit the band constants to make the
-Loomis-Wood plot match a series in your spectrum.<span
-style='mso-spacerun:yes'>  </span>Do this by choosing <b>Loomis-Wood | Plots |
-Edit Band Constants...</b>.<span style='mso-spacerun:yes'>  </span>Even if you
-do not have precise constants for your molecule, you will need to provide
+7. Edit the band constants to make the
+Loomis-Wood plot match a series in your spectrum.
+Do this by choosing *Loomis-Wood | Plots | Edit Band Constants...*.
+Even if you do not have precise constants for your molecule, you will need to provide
 initial guesses for the band origin and rotational constants to get a
-meaningful display.<o:p></o:p></span></p>
+meaningful display.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>8.<span
-style='mso-tab-count:1'>     </span>If your band constants are reasonable, you
-should be able to identify a series as a vertical line of triangles in the
-display area.<span style='mso-spacerun:yes'>  </span>You probably will need to
-scroll to the region of interest using the Page keys if you have not already
-done so.<span style='mso-spacerun:yes'>  </span>If you cannot identify a
-series, you will need to go back to step 7 and refine your constants.<o:p></o:p></span></p>
+8. If your band constants are reasonable, you should be able to identify a series as a vertical line of triangles in the
+display area.  You probably will need to scroll to the region of interest using the Page keys if you have not already
+done so.
+If you cannot identify a series, you will need to go back to step 7 and refine your constants.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>9.<span
-style='mso-tab-count:1'>     </span>The next step is to assign a series.<span
-style='mso-spacerun:yes'>  </span>Begin by creating a new series by choosing <b>Loomis-Wood
-| Series | Start a New Series...</b>.<span style='mso-spacerun:yes'> 
+9. The next step is to assign a series.
+Begin by creating a new series by choosing *Loomis-Wood | Series | Start a New Series...*.<span style='mso-spacerun:yes'> 
 </span>You will be asked to name the series and choose a color for the
 series.<span style='mso-spacerun:yes'>  </span>You can now assign the series by
 selecting the lines to assign with the cursor and pressing the Enter key.<span
@@ -205,21 +176,21 @@ incorrect assignment.<o:p></o:p></span></p>
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>10.<span
 style='mso-tab-count:1'>   </span>Once you have a series assigned or partially
 assigned, you can refine the rotational constants by performing a fit.<span
-style='mso-spacerun:yes'>  </span>Do this by selecting <b>Loomis-Wood | Series
+style='mso-spacerun:yes'>  </span>Do this by selecting *Loomis-Wood | Series
 | Fit Current Series</b>.<o:p></o:p></span></p>
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>11.<span
 style='mso-tab-count:1'>   </span>If the value of <i>m</i> is off
 (corresponding to misassignment of <i>J</i>), then the constants produced by
 the fit will be meaningless.<span style='mso-spacerun:yes'>  </span>To correct
-this, choose <b>Loomis-Wood | Series | M-Shift Current Series…</b>.<span
+this, choose *Loomis-Wood | Series | M-Shift Current Series…</b>.<span
 style='mso-spacerun:yes'>  </span>You will be asked for a correction which will
 be added to the current <i>m</i> values of the current series.<o:p></o:p></span></p>
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>12.<span
 style='mso-tab-count:1'>   </span>Repeat steps 7-11 to assign additional
 series.<span style='mso-spacerun:yes'>  </span>A complete list of assignments
-can be created by selecting <b>Loomis-Wood | Data Sets | Extract Assignments...</b>.<o:p></o:p></span></p>
+can be created by selecting *Loomis-Wood | Data Sets | Extract Assignments...</b>.<o:p></o:p></span></p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Working
 with Band Heads<o:p></o:p></span></p>
@@ -232,7 +203,7 @@ style='mso-spacerun:yes'>  </span>To deal with this problem, the add-in
 calculates the regions of monotonicity of the fitting function.<span
 style='mso-spacerun:yes'>  </span>Initially, the add-in uses the region of
 monotonicity that includes <i>m</i>=0.<span style='mso-spacerun:yes'> 
-</span>The <b>Loomis-Wood | Plots | Change Region...</b> command can be used to
+</span>The *Loomis-Wood | Plots | Change Region...</b> command can be used to
 select another region of monotonicity.<span style='mso-spacerun:yes'> 
 </span>Using this command, both sides of a band head can be assigned.<o:p></o:p></span></p>
 
@@ -250,7 +221,7 @@ become quite large.<span style='mso-spacerun:yes'>  </span>If this occurs the
 Loomis-Wood plot may become unreadable.<span style='mso-spacerun:yes'> 
 </span>To fix this, you should zoom in on the horizontal axis. <span
 style='mso-spacerun:yes'> </span>This cannot be done with the mouse (as the
-add-in overrides mouse input), but can be done via the <b>Graph</b> menu or the
+add-in overrides mouse input), but can be done via the *Graph* menu or the
 command line.<span style='mso-spacerun:yes'>  </span>Also, you may need to edit
 the value of the FIVEMAX_PEAKS_PER_PLOT constant in the procedure file.<o:p></o:p></span></p>
 
@@ -368,7 +339,7 @@ waves in the Lines subfolder.<span style='mso-spacerun:yes'>  </span>Changing
 these waves can scramble assignments!!!<o:p></o:p></span></b></p>
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>If one
-does need to edit the waves in the Lines subfolder, one should call <b>Loomis-wood
+does need to edit the waves in the Lines subfolder, one should call *Loomis-wood
 | Data Sets | Synchronize Series to Lines</b> when finished.<span
 style='mso-spacerun:yes'>  </span>This routine will sort the waves and update
 the Series folder so that the Loomis-Wood add-in continues to function.<span
@@ -377,7 +348,7 @@ lost if one is not careful.<span style='mso-spacerun:yes'>  </span>Make sure
 your experiment is saved before trying this!!!<o:p></o:p></span></p>
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>An
-alternative to manually editing the Lines subfolder is the <b>Data Sets |
+alternative to manually editing the Lines subfolder is the *Data Sets |
 Update Line List...</b> command.<span style='mso-spacerun:yes'>  </span>This
 command is provided for situations where the line list is not static.<span
 style='mso-spacerun:yes'>  </span>For example, if the user wants to measure
@@ -390,18 +361,15 @@ redimensioned.<span style='mso-spacerun:yes'>  </span>The Data wave in the
 Series subfolder should not be manually edited.<o:p></o:p></span></b></p>
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>If one
-does need to sort the waves in his folder, run the <b>Loomis-wood | Data Sets |
+does need to sort the waves in his folder, run the *Loomis-wood | Data Sets |
 Synchronize Lines to Series</b> when finished.<span style='mso-spacerun:yes'> 
 </span>Again make sure your experiment is saved before trying this!!!<o:p></o:p></span></p>
 
-<p class=TopicBody><b><span style='mso-bidi-font-family:"Times New Roman"'>Band2Poly
-and Poly2Band may be edited, but they must be matrix inverses of each other.<o:p></o:p></span></b></p>
+Band2Poly and Poly2Band may be edited, but they must be matrix inverses of each other.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>The
-Loomis-Wood plot folder:<o:p></o:p></span></p>
+The Loomis-Wood plot folder:
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>A
-Loomis-Wood plot folder contains the waves used to render a Loomis-Wood
+A Loomis-Wood plot folder contains the waves used to render a Loomis-Wood
 plot.<span style='mso-spacerun:yes'>  </span>In particular, each plot has a
 wave named BandCoeff that contains the rotational constants used to create the
 Loomis-Wood plot.<span style='mso-spacerun:yes'>  </span>A Loomis-Wood folder
