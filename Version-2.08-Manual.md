@@ -24,7 +24,7 @@ http://fermi.uchicago.edu/freeware/LoomisWood.shtml
 - [Working with Band Heads](#working-with-band-heads)
 - [How It Works](#how-it-works)
 - [Troubleshooting](#troubleshooting)
-- [Menu/Command Reference](#menu/command-reference)
+- [Menu/Command Reference](#menucommand-reference)
 - [Keyboard Reference](#keyboard-reference)
 - [Function Reference](#function-reference)
 - [Structures](#structures)
@@ -1030,8 +1030,7 @@ GetSeriesFitStruct() functions to create a structure referencing these
 folders.   This greatly simplifies writing
 functions to access this data, and simplifies the code of the add-in as well.
 
-The add-in does not implement structures for the data in a plot subfolder.<span
-style='mso-spacerun:yes'>  The reason for this is that many of the
+The add-in does not implement structures for the data in a plot subfolder.  The reason for this is that many of the
 functions that use this data need fast response to prevent the add-in from
 becoming sluggish.   Since dereferencing a
 global data object involves a significant overhead, it is best to only
@@ -1039,50 +1038,35 @@ dereference (using NVAR, SVAR, and WAVE). the objects needed.
 
 ## Customization
 
-There are several function of the Add-In that the user may want to customize.<span
-style='mso-spacerun:yes'>  The most important is the Extract Assignments
+There are several function of the Add-In that the user may want to customize.  The most important is the Extract Assignments
 feature, which has already been discussed.  
-(See <u><span style='color:blue'>The Assignments Folder:</u><span
-style='color:black'>.)   There are several
+(See [The Assignments Folder]().)   There are several
 other function this user may want to customize.  
-Most of these can be changed using <u><span style='color:blue'>Function
-Overrides</u><span style='color:black'>, although you can edit the main
-procedure file if you want.   Functions
-the user may want to customize are:
+Most of these can be changed using [Function Overrides](), although you can edit the main
+procedure file if you want.   Functions the user may want to customize are:
 
 static function/S StandardBandLabels(order)
 
 static function StandardBand2Poly(row, column, deltaJ)
 
-<p class=TopicBody style='margin-left:.5in'><span style='mso-bidi-font-family:
-"Times New Roman"'>These two functions create the Band2Poly, Poly2Band and
+These two functions create the Band2Poly, Poly2Band and
 BandCoeffLabels waves.   If one overrides
 these functions, you can alter the fitting constants for all new data sets in
 an entire experiment.   (You can also edit
 these waves manually on a per-data-set basis.)  
 For example, you may prefer to fit series in terms of _B_’ and _B_”
-instead of _B_” and <span style='font-family:Symbol;mso-bidi-font-family:
-Symbol'>D_B_.   Another
-example would be changing the fitting for <span style='font-family:Symbol;
-mso-bidi-font-family:Symbol'>D_J_ = 2 transitions.<span
-style='mso-spacerun:yes'>  If you want to change the fitting to a
-non-polynomial model, a lot more work is involved.<span
-style='mso-spacerun:yes'>  However it should be possible by editing any
+instead of _B_” and D_B_.   Another
+example would be changing the fitting for D_J_ = 2 transitions.  If you want to change the fitting to a
+non-polynomial model, a lot more work is involved. However it should be possible by editing any
 function that uses the PolyCoeff wave.
 
 function/S GetFitRes(s)
 
-<p class=TopicBody style='margin-left:.5in'><span style='mso-bidi-font-family:
-"Times New Roman"'>Overriding this function allows the user to customize the
-output the fitting routine prints after every fit.
+Overriding this function allows the user to customize the output the fitting routine prints after every fit.
 
-Globalization
+### Globalization
 
-All
-text used in dialogs is contained in strconstants at the top of the procedure
-file.   If someone needs to translate the
-text, all that needs to be edited are these constants, and the menu that
-immediately follows these constants.
+All text used in dialogs is contained in strconstants at the top of the procedure file.   If someone needs to translate the text, all that needs to be edited are these constants, and the menu that immediately follows these constants.
 
 ## Revision Notes
 
