@@ -1185,8 +1185,11 @@ All text used in dialogs is contained in strconstants at the top of the procedur
 ## References
 
 F. W. Loomis and R. W. Wood _Phys. Rev._ 32, 223-236 (1928).
+doi:[10.1103/PhysRev.32.223](https://doi.org/10.1103/PhysRev.32.223)
 
 J. F. Scott and K. Narahari Rao _J. Mol. Spectrosc._ 20, 461-463 (1966).
+doi:[10.1016/0022-2852(66)90016-6](https://doi.org/10.1016/0022-2852(66)90016-6)
 
 Brenda P. Winnewisser, Jürgen Reinstädtler, Koichi M. T. Yamada , and Jörg Behrend, 
-_J. Mol. Spectrosc._ 136, 12 (1989)
+_J. Mol. Spectrosc._ 136, 12-16 (1989)
+doi:[10.1016/0022-2852(89)90214-2](https://doi.org/10.1016/0022-2852(89)90214-2)
