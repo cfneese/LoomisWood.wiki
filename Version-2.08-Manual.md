@@ -14,7 +14,7 @@ http://fermi.uchicago.edu/freeware/LoomisWood.shtml
 
 ## Contents
 
-- [[Theory|Theory]
+- [[Theory|Theory]]
 - [License](#License)
 - [Features](#Features)
 // System Requirements
