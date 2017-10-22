@@ -14,23 +14,23 @@ http://fermi.uchicago.edu/freeware/LoomisWood.shtml
 
 ## Contents
 
-- [[Theory|Theory]]
-- [License](#License)
-- [Features](#Features)
-// System Requirements
-// Upgrading
-// Getting Started with the Add-In
-// Working with Band Heads
-// How It Works
-// Troubleshooting
-// Menu/Command Reference
-// Keyboard Reference
-// Function Reference
-// Structures
-// Customization
-// Revision List
-// To Do List
-// References
+- [Theory](#theory)
+- [License](#license)
+- [Features](#features)
+- [System Requirements](#features)
+- [Upgrading](#upgrading)
+- [Getting Started with the Add-In]
+- [Working with Band Heads]
+- [How It Works]
+- [Troubleshooting]
+- [Menu/Command Reference]
+- [Keyboard Reference]
+- [Function Reference]
+- [Structures]
+- [Customization]
+- [Revision List]
+- [To Do List]
+- [References](#references)
 
 ## Theory
 
@@ -60,7 +60,7 @@ The first interactive Loomis-Wood applications by Winnewisser _et al._ appeared 
 the 1980s.
 The Loomis-Wood add-in follows in the tradition of these interactive programs.
 
-#License
+## License
 
 Copyright (c) 2005
 Christopher F. Neese
@@ -81,7 +81,7 @@ Columbus, Ohio, June 20-24, 2005.
 
 (Please check the website for latest information on citing this work.)
 
-#Features
+## Features
 
 * The add-in is Macintosh and Windows compatible. (Version 1.0 was not Macintosh compatible.)
 * The add-in provides an organized line/assignment database.
@@ -96,11 +96,11 @@ Igor’s features are available to the add-in.
 For example, printing and graphics export are provided by Igor, not the
 add-in.
 
-##System Requirements
+## System Requirements
 
 The add-in requires Igor 5.02 or later. Performance should be acceptable on any Pentium-4 based computer.
 
-# Upgrading
+## Upgrading
 
 The data format for version 2.x of the Loomis-Wood add-in is substantially
 different from version 1.0.  Therefore no direct upgrade route has been provided.
@@ -112,7 +112,7 @@ be necessary to close all LW plots and recreate them from the Loomis-Wood menu.
 This can be done without losing any assignments, and is only necessary if the user finds odd behavior after an
 update.  The author will try to note any upgrades that require this procedure here.
 
-# Getting Started with the Add-In
+## Getting Started with the Add-In
 0. Install Igor Pro or the Igor Pro demo. If you are new to Igor, read "Volume I: Getting Started" of the Igor manual.
 
 
@@ -1926,13 +1926,13 @@ GetFitRes().</p>
 <p class=KeyList><span style='mso-tab-count:1'>                                       </span>Series
 with Shape= -1 are now hidden.</p>
 
-##To Do List
+## To Do List
 * Feature to synchronize LW plot with spectrum plot. (Currently, this can be done manually by creating a dependency to the variables in the Plot folder.)
 * Implement structure for Cursor data and move Cursor data to subfolder
 * Implement structure for Plot data
 * Import/Export feature
 
-##References
+## References
 
 F. W. Loomis and R. W. Wood _Phys. Rev._ 32, 223-236 (1928).
 
