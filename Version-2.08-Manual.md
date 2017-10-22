@@ -12,7 +12,7 @@ http://fermi.uchicago.edu/freeware/LoomisWood.shtml
 var toc = require('markdown-toc');
 toc('# One\n\n# Two').content;
 
-// Theory
+- [Theory](#Theory)
 // License
 // Features
 // System Requirements
@@ -30,7 +30,7 @@ toc('# One\n\n# Two').content;
 // To Do List
 // References
 
-##Theory
+## Theory
 
 Most molecular spectra contain series of lines that are readily fitted to
 polynomials of the quantum number _J_, or some index directly related to _J_.
