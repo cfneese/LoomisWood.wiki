@@ -331,7 +331,7 @@ displays.   The data in the SeriesFit and
 Assignments folders (described below) will also be useful.
 
 * startNu, endNu
-    The starting and ending frequency of the Loomis-Wood plot.  Note that endNu < startNu is possible when d_nu_/d_m_ < 0.
+    The starting and ending frequency of the Loomis-Wood plot.  Note that endNu < startNu is possible when dν/d_m_ < 0.
 
 * startM, endM
     The starting and ending _m_ of the Loomis-Wood plot.
@@ -342,7 +342,7 @@ Assignments folders (described below) will also be useful.
 
 * minNu, maxNu
     The current frequency limits of monotonicity of the fitting polynomial.
-    Note that if d_nu_/d_m_ < 0, minNu corresponds to maxM and maxNu corresponds to minNu.
+    Note that if dν/d_m_ < 0, minNu corresponds to maxM and maxNu corresponds to minNu.
 
 * minM, maxM
     The current _m_ limits of monotonicity of the polynomial.
@@ -835,72 +835,28 @@ Same as
 
 <p class=Subtopic><o:p>&nbsp;</o:p>
 
-<p class=Subtopic>Keyboard
-Reference
+## Keyboard Reference
 
-<p class=Subtopic>F2                                                        
-    Start
-a New Series...
+Key      | Command
+---------|-----------------------------------------
+F2       | Start a New Series...
+F3       | Select a Series…
+F4       | Delete a Series…
+F5       | FitCurrent Series
+Shift-F5 | Undo Last Fit
+F6       | M-Shift Current Series
+F7       | View Current Series…
+F8       | View Series List...
+F9       | Extract Assignments...
+F11      | Change M-axis Scaling...
+F12      | Edit Band Constants...
 
-<p class=Subtopic>F3                                                        
-    Select
-a Series…
+The actions corresponding to the function keys are described above.
 
-<p class=Subtopic>F4                                                        
-    Delete
-a Series…
-
-<p class=Subtopic>F5                                                        
-    Fit
-Current Series
-
-<p class=Subtopic>Shift-F5                                                
-    Undo
-Last Fit
-
-<p class=Subtopic>F6                                                        
-    M-Shift
-Current Series
-
-<p class=Subtopic>F7                                                        
-    View
-Current Series…
-
-<p class=Subtopic>F8                                                        
-    View
-Series List...
-
-<p class=Subtopic>F9                                                        
-    Extract
-Assignments...
-
-<p class=Subtopic>F11                                                       
-    Change
-M-axis Scaling...
-
-<p class=Subtopic>F12                                                       
-    Edit
-Band Constants...
-
-The
-actions corresponding to the function keys are described above.
-
-<p class=Subtopic>Enter                                                    
-    Assign
-Line
-
-Enter
-assigns the current line to the current series.  
-There is no menu command corresponding to this action.
-
-<p class=Subtopic>Delete (Ctrl-Backspace)                         
-    Unassign
-Line (From Current Series)
-
-Delete
-unassigns the current line from the current series.<span
-style='mso-spacerun:yes'>  There is no menu command corresponding to
-this action.
+Key      | Command
+---------|-----------------------------------------
+Enter    | Assign Line Enter assigns the current line to the current series.  There is no menu command corresponding to this action.
+Delete (Ctrl-Backspace) | Unassign Line (From Current Series) Delete unassigns the current line from the current series.  There is no menu command corresponding to this action.
 
 <p class=Subtopic>Backspace                                            
     Reserved
@@ -1386,7 +1342,7 @@ folder structure is more transparent.
     The name is the Data Set folder name + “_AL”, “_LL”, “_SL”, “_CS”, or “_CT”.
     Each call to a view function no longer creates a new window.
 
-    Fixed several problems relating to “backwards series” (d_nu__/ d_m_ < 0).
+    Fixed several problems relating to “backwards series” (dν/d_m_ < 0).
 
     Killing Loomis-Wood plot now attempts to delete the plot folder.
     This will quietly fail if the user has created any windows referencing the data in this folder.
@@ -1419,3 +1375,5 @@ J. F. Scott and K. Narahari Rao _J. Mol. Spectrosc._ 20, 461-463 (1966).
 
 Brenda P. Winnewisser, Jürgen Reinstädtler, Koichi M. T. Yamada , and Jörg Behrend, 
 _J. Mol. Spectrosc._ 136, 12 (1989)
+
+
