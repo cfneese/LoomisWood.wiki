@@ -14,13 +14,9 @@ http://fermi.uchicago.edu/freeware/LoomisWood.shtml
 
 ## Contents
 
-var toc = require('markdown-toc');
-toc('# Theory\n\n# License').content;
-
-- [Theory](#Theory)
+- [[Theory|Theory]
 - [License](#License)
-
-// Features
+- [Features](#Features)
 // System Requirements
 // Upgrading
 // Getting Started with the Add-In
