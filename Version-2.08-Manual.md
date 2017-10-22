@@ -29,7 +29,7 @@ http://fermi.uchicago.edu/freeware/LoomisWood.shtml
 - [Function Reference](#function-reference)
 - [Structures](#structures)
 - [Customization](#customization)
-- [Revision List](#revision-list)
+- [Revision Notes](#revision-notes)
 - [To Do List](#to-do-list)
 - [References](#references)
 
