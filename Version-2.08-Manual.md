@@ -213,7 +213,7 @@ The Add-In will create a folder named "root:LW".
 Within this folder the Add-In will create data set folder(s).
 All of the data that the add-in needs for a data set is stored within the data set folder.
 
-The Loomis-Wood data set folder:
+### The Loomis-Wood data set folder:
 
 When a new Loomis-Wood data set folder is created, the following subfolders and waves
 are created within that folder:
@@ -267,45 +267,29 @@ SynchronizeLines2Series() functions can be used to recalculate the other wave.
 
 **Warning:  It is very important not to manually edit the waves in the Lines subfolder. Changing these waves can scramble assignments!!!**
 
-If one
-does need to edit the waves in the Lines subfolder, one should call *Loomis-wood
-| Data Sets | Synchronize Series to Lines** when finished.<span
-style='mso-spacerun:yes'>  This routine will sort the waves and update
-the Series folder so that the Loomis-Wood add-in continues to function.<span
-style='mso-spacerun:yes'>  Even with this function, functionality can be
-lost if one is not careful.   Make sure
-your experiment is saved before trying this!!!
+If one does need to edit the waves in the Lines subfolder, one should call **Loomis-wood | Data Sets | Synchronize Series to Lines** when finished.
+This routine will sort the waves and update the Series folder so that the Loomis-Wood add-in continues to function.
+Even with this function, functionality can be lost if one is not careful.
+Make sure your experiment is saved before trying this!!!
 
-An
-alternative to manually editing the Lines subfolder is the *Data Sets |
-Update Line List...** command.   This
-command is provided for situations where the line list is not static.<span
-style='mso-spacerun:yes'>  For example, if the user wants to measure
-lines as the assignment progresses you would call this function each time you
+An alternative to manually editing the Lines subfolder is the **Data Sets | Update Line List...** command.   This
+command is provided for situations where the line list is not static.
+For example, if the user wants to measure lines as the assignment progresses you would call this function each time you
 measured new lines.
 
-<p class=TopicBody>**<span style='mso-bidi-font-family:"Times New Roman"'>The
-waves in the Series subfolder may be edited but should not be sorted or
-redimensioned.   The Data wave in the
-Series subfolder should not be manually edited.<o:p></o:p>**</p>
+**The waves in the Series subfolder may be edited but should not be sorted or redimensioned.
+The Data wave in the Series subfolder should not be manually edited.**
 
-If one
-does need to sort the waves in his folder, run the *Loomis-wood | Data Sets |
-Synchronize Lines to Series** when finished.  
-Again make sure your experiment is saved before trying this!!!
+If one does need to sort the waves in his folder, run the **Loomis-wood | Data Sets | Synchronize Lines to Series** when finished.  Again make sure your experiment is saved before trying this!!!
 
 Band2Poly and Poly2Band may be edited, but they must be matrix inverses of each other.
 
-The Loomis-Wood plot folder:
+### The Loomis-Wood plot folder:
 
-A Loomis-Wood plot folder contains the waves used to render a Loomis-Wood
-plot.   In particular, each plot has a
-wave named BandCoeff that contains the rotational constants used to create the
-Loomis-Wood plot.   A Loomis-Wood folder
-can contain multiple Loomis-Wood folders so that different plots of the same
-data set can be shown concurrently.   Four
-dependency formulas keep the data in the Loomis-Wood plot folder synchronized so
-that the display is accurate:
+A Loomis-Wood plot folder contains the waves used to render a Loomis-Wood plot.
+In particular, each plot has a wave named BandCoeff that contains the rotational constants used to create the Loomis-Wood plot.
+A Loomis-Wood folder can contain multiple Loomis-Wood folders so that different plots of the same
+data set can be shown concurrently.   Four dependency formulas keep the data in the Loomis-Wood plot folder synchronized so that the display is accurate:
 
 `BandCoeffUpdate := DoBandCoeffUpdate(BandCoeff)
 
