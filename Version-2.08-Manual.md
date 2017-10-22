@@ -113,8 +113,8 @@ This can be done without losing any assignments, and is only necessary if the us
 update.  The author will try to note any upgrades that require this procedure here.
 
 ## Getting Started with the Add-In
-0. Install Igor Pro or the Igor Pro demo. If you are new to Igor, read "Volume I: Getting Started" of the Igor manual.
 
+0. Install Igor Pro or the Igor Pro demo. If you are new to Igor, read "Volume I: Getting Started" of the Igor manual.
 
 1. Copy the "LoomisWood.ipf" procedure file to the "User Procedures" subfolder of the IGOR program folder.
 The path for the "User Procedures" folder is typically "C:\Program Files\WaveMetrics\Igor Pro Folder\User Procedures" for a Windows PC.
@@ -158,22 +158,17 @@ Even if you do not have precise constants for your molecule, you will need to pr
 initial guesses for the band origin and rotational constants to get a
 meaningful display.
 
-8. If your band constants are reasonable, you should be able to identify a series as a vertical line of triangles in the
-display area.  You probably will need to scroll to the region of interest using the Page keys if you have not already
-done so.
-If you cannot identify a series, you will need to go back to step 7 and refine your constants.
+8. If your band constants are reasonable, you should be able to identify a series as a vertical line of triangles in the display area.  You probably will need to scroll to the region of interest using the Page keys if you have not already done so.  If you cannot identify a series, you will need to go back to step 7 and refine your constants.
 
-9. The next step is to assign a series.
-Begin by creating a new series by choosing **Loomis-Wood | Series | Start a New Series...**.
-You will be asked to name the series and choose a color for the series.
-You can now assign the series by selecting the lines to assign with the cursor and pressing the Enter key. You can use the Delete key to remove an incorrect assignment.
+9. The next step is to assign a series.  Begin by creating a new series by choosing **Loomis-Wood | Series | Start a New Series...**.
+You will be asked to name the series and choose a color for the series.  You can now assign the series by selecting the lines to assign with the cursor and pressing the Enter key. You can use the Delete key to remove an incorrect assignment.
 
 10. Once you have a series assigned or partially assigned, you can refine the rotational constants by performing a fit.
 Do this by selecting **Loomis-Wood | Series | Fit Current Series**.
 
-11. If the value of _m_ is off (corresponding to misassignment of _J_), then the constants produced by
-the fit will be meaningless.
-To correct this, choose **Loomis-Wood | Series | M-Shift Current Series…**.
+11. If the value of _m_ is off (corresponding to misassignment of _J_),
+then the constants produced by the fit will be meaningless.
+To correct this, choose **Loomis-Wood | Series | M-Shift Current Series...**.
 You will be asked for a correction which will be added to the current _m_ values of the current series.
 
 12. Repeat steps 7-11 to assign additional series.
@@ -280,7 +275,9 @@ measured new lines.
 **The waves in the Series subfolder may be edited but should not be sorted or redimensioned.
 The Data wave in the Series subfolder should not be manually edited.**
 
-If one does need to sort the waves in his folder, run the **Loomis-wood | Data Sets | Synchronize Lines to Series** when finished.  Again make sure your experiment is saved before trying this!!!
+If one does need to sort the waves in his folder, run the
+**Loomis-Wood | Data Sets | Synchronize Lines to Series** when finished.
+Again make sure your experiment is saved before trying this!!!
 
 Band2Poly and Poly2Band may be edited, but they must be matrix inverses of each other.
 
@@ -369,356 +366,195 @@ Assignments folders (described below) will also be useful.
     The residual of the line selected by the Loomis-wood cursor.
     (this is the horizontal axis of the Loomis-Wood plot.)
 
-lwCursor_I
-    The
-intensity of the line selected by the Loomis-wood cursor.
+* lwCursor_I
+    The intensity of the line selected by the Loomis-wood cursor.
 
-lwCursor_W                      The
-width of the line selected by the Loomis-wood cursor.
+* lwCursor_W
+The width of the line selected by the Loomis-wood cursor.
 
-CombX    
-    The
-frequency values of the fitting polynomial.  
-Append CombY vs CombX to a graph of the spectrum and set the mode to
-sticks to zero to show the fitting polynomial on the original spectrum
+* CombX
+    The frequency values of the fitting polynomial.  
+    Append CombY vs CombX to a graph of the spectrum and set the mode to sticks to zero to show the fitting polynomial on the original spectrum.
 
-CombY    
-    A
-wave of ones of the same length as CombX.
+* CombY    
+    A wave of ones of the same length as CombX.
 
-CombM   
-    The
-_m_ values corresponding do CombX.
+* CombM   
+    The _m_ values corresponding do CombX.
 
-<p class=Subtopic>The
-SeriesFit folder:
+### The SeriesFit folder:
 
-The
-SeriesFit folder is where data for a series is extracted for the **Series |
+The SeriesFit folder is where data for a series is extracted for the **Series |
 View Current Series…** and **Series | Fit Current Series** commands.<span
 style='mso-spacerun:yes'>  In this folder, you will find the following
 waves:
 
-Frequency
-    the frequency of the
-line.
+* Frequency
+    the frequency of the line.
 
-Intensity   
-    the intensity of the
-line.
+* Intensity   
+    the intensity of the line.
 
-Width       
-    the width of the
-line.
+* Width       
+    the width of the line.
 
-theM        
-    the y-axis of
-the Loomis-Wood plot
+* theM        
+    the y-axis of the Loomis-Wood plot
 
-Select      
-    a flag indicating
-whether this line will used in fitting.
+* Select      
+    a flag indicating whether this line will used in fitting.
 
-Residual  
-    the x-axis of the
-Loomis-Wood plot
+* Residual  
+    the x-axis of the Loomis-Wood plot
 
-If the
-series is fit, the following waves will contain the results of the fit:
+If the series is fit, the following waves will contain the results of the fit:
 
-M_Correl  
+* M_Correl  
     the correlation matrix
 
-M_Covar  
+* M_Covar  
     the covariance matrix
 
-W_Coef   
-    the coefficients of
-the fit
+* W_Coef   
+    the coefficients of the fit
 
-W_Sigma 
-    the error in the
-coefficients of the fit
+* W_Sigma 
+    the error in the coefficients of the fit
 
-<o:p>&nbsp;</o:p>
-
-Note
-the data in this folder is not synchronized with the Loomis-Wood data set.<span
+Note the data in this folder is not synchronized with the Loomis-Wood data set.<span
 style='mso-spacerun:yes'>  Editing the data in this folder will not
 assign , unassign, mask, or unmask lines in the data set.
 
-<p class=Subtopic>The
-Assignments folder:
+### Assignments folder:
 
-The
-Assignments folder is where the data from the **Data Sets | Extract
-Assignments…** command is collected.  
+The Assignments folder is where the data from the **Data Sets | Extract
+Assignments...** command is collected.  
 (The waves in this folder must be updated manually using the Extract
 Assignments command.)   When the user
 selects Extract Assignments, a dialog will ask for an Assignment Function.<span
 style='mso-spacerun:yes'>  This function is user supplied and must use
 the following prototype:
 
-<p class=CodeIndented>function LWLabelProto(a, s)
+    function LWLabelProto(a, s)
+        STRUCT AssignmentListStruct &a
+        STRUCT SeriesStruct &s
+    end
 
-<p class=CodeIndented>   STRUCT
-AssignmentListStruct &amp;a
-
-<p class=CodeIndented>   STRUCT
-SeriesStruct &amp;s
-
-<p class=CodeIndented>end
-
-By
-implementing this function, the Extract Assignments command can generate a
+By implementing this function, the Extract Assignments command can generate a
 complete set of quantum numbers compatible with other fitting programs such as
 CALFIT.   Some example code is: 
 
-<p class=CodeIndented>function ProlateAsym(a, s)
-
-<p class=CodeIndented>   STRUCT
-AssignmentListStruct &amp;a
-
-<p class=CodeIndented>   STRUCT SeriesStruct
-&amp;s
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       
-
-<p class=CodeIndented>   variable i, imax,
-freq, weight
-
-<p class=CodeIndented>   imax =
-numpnts(a.Frequency)
-
-<p class=CodeIndented>   
-
-<p class=CodeIndented>   string DF =
-GetDataFolder(1)
-
-<p class=CodeIndented>   SetDataFolder
-GetWavesDataFolder(a.Frequency, 1)
-
-<p class=CodeIndented>   Make/T/O/N=(imax)
-QN_US, QN_LS
-
-<p class=CodeIndented>   SetDataFolder DF
-
-<p class=CodeIndented><o:p>&nbsp;</o:p>
-
-<p class=CodeIndented>   string QN
-
-<p class=CodeIndented>   for (i=0 ; i &lt;
-imax ; i += 1)
-
-<p class=CodeIndented>      freq = a.Frequency[i]
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       weight =
-a.LSmask[i] &amp;&amp; a.USmask[i]
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       QN =
-ProlateAsymQN(s.Name[a.SeriesIndex[i]], a.theM[i])
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       QN_US[i] =
-QN[0,11]
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       QN_LS[i] =
-QN[12,23]
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       sprintf QN,
-"%s %14.6f %14.6f %15.6f", QN, freq, -0.001, weight
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       a.Assignment[i]
-= QN
-
-<p class=CodeIndented>   endfor
-
-<p class=CodeIndented>end
-
-<p class=CodeIndented><o:p>&nbsp;</o:p>
-
-<p class=CodeIndented>Function/S ProlateAsymQN(name, m)
-
-<p class=CodeIndented>   string name
-
-<p class=CodeIndented>   variable m
-
-<p class=CodeIndented>   
-
-<p class=CodeIndented>   if (
-ItemsInList(name,",") != 6 )
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       return
-""
-
-<p class=CodeIndented>   endif
-
-<p class=CodeIndented>   
-
-<p class=CodeIndented>   string dKa =
-UpperStr(StringFromList(1,name,","))
-
-<p class=CodeIndented>   string dJ =
-UpperStr(StringFromList(2,name,","))
-
-<p class=CodeIndented>   variable Ka =
-round(str2Num(StringFromList(3,name,",")))
-
-<p class=CodeIndented>   string SR =
-UpperStr(StringFromList(4,name,","))
-
-<p class=CodeIndented>   variable S =
-round(str2num (StringFromList(5,name,",")))!=0
-
-<p class=CodeIndented>   
-
-<p class=CodeIndented>   if (Ka &lt; 0)
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       return
-""
-
-<p class=CodeIndented>   elseif (Ka==0
-&amp;&amp; S != 0)
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       return
-""
-
-<p class=CodeIndented>   endif
-
-<p class=CodeIndented>   
-
-<p class=CodeIndented>   variable Ka2 = Ka
-+ char2num(dKa) - char2num("Q")
-
-<p class=CodeIndented>   variable J, J2
-
-<p class=CodeIndented><o:p>&nbsp;</o:p>
-
-<p class=CodeIndented>   strswitch (dJ)
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       // Treat P
-and R the same so that P and R lines can be fir to same polynomial 
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       case
-"P":
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       case
-"R":
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          if (M &lt;
-0)
-
-<p class=CodeIndented><span style='mso-tab-count:4'>              J = -M
-
-<p class=CodeIndented><span style='mso-tab-count:4'>              J2 =
-J-1
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          else
-
-<p class=CodeIndented><span style='mso-tab-count:4'>              J =
-M-1
-
-<p class=CodeIndented><span style='mso-tab-count:4'>              J2 =
-J+1
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          endif
-
-<p class=CodeIndented>   <span
-style='mso-tab-count:2'>       break
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       case
-"Q":
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          J = abs(M)
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          J2 = J
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          break
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       default:
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          return
-""
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          break
-
-<p class=CodeIndented>   endswitch
-
-<p class=CodeIndented>   
-
-<p class=CodeIndented>   if (Ka &gt; J ||
-Ka2 &gt; J2)
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       return
-""
-
-<p class=CodeIndented>   endif
-
-<p class=CodeIndented>   
-
-<p class=CodeIndented>   Variable S2 =
-abs(S+J2-J)
-
-<p class=CodeIndented>   strswitch (SR)
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       case
-"A":
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          if (
-mod(abs(Ka2 - Ka), 2) != 0)
-
-<p class=CodeIndented><span style='mso-tab-count:4'>              return
-""
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          endif
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          S2=mod(S2+1,2)
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          break
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       case
-"B":
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          if (
-mod(abs(Ka2 - Ka), 2) != 1)
-
-<p class=CodeIndented><span style='mso-tab-count:4'>              return
-""
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          endif
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          S2=mod(S2,2)
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          break
-
-<p class=CodeIndented><span style='mso-tab-count:2'>       case
-"C":
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          if (
-mod(abs(Ka2 - Ka), 2) != 1)
-
-<p class=CodeIndented><span style='mso-tab-count:4'>              return
-""
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          endif
-
-<p class=CodeIndented><span style='mso-tab-count:3'>          S2=mod(S2+1,2)
-
-            break
-        default:
-            S2 = NaN
-            break
-    endswitch
-
-    if (Ka2==0 && S2 != 0)
-        return ""
-    endif
-    Variable Kc = J - Ka + S
-    Variable Kc2 = J2 - Ka2 + S2
-    String res
-    sprintf res, "%3d%3d%3d  1      %3d%3d%3d  0      ", J2, Ka2, Kc2, J, Ka, Kc
-    return res
-End
-`
+	function ProlateAsym(a, s)
+	    STRUCT AssignmentListStruct &a
+	    STRUCT SeriesStruct &s
+	
+	    variable i, imax, freq, weight
+	    imax = numpnts(a.Frequency)
+	
+	    string DF = GetDataFolder(1)
+	
+	    SetDataFolder GetWavesDataFolder(a.Frequency, 1)
+	    Make/T/O/N=(imax) QN_US, QN_LS
+	    SetDataFolder DF
+	
+	    string QN
+	
+	    for (i=0 ; i < imax ; i += 1)
+	       freq = a.Frequency[i]
+	        weight = a.LSmask[i] && a.USmask[i]
+	        QN = ProlateAsymQN(s.Name[a.SeriesIndex[i]], a.theM[i])
+	
+	        QN_US[i] = QN[0,11]
+	        QN_LS[i] = QN[12,23]
+	        sprintf QN, "%s %14.6f %14.6f %15.6f", QN, freq, -0.001, weight
+	
+	        a.Assignment[i] = QN
+	    endfor
+	end
+
+	Function/S ProlateAsymQN(name, m)
+	    string name
+	    variable m  
+	
+	    if (ItemsInList(name,",") != 6 )
+	        return ""
+	    endif
+	
+	    string dKa = UpperStr(StringFromList(1,name,","))
+	    string dJ = UpperStr(StringFromList(2,name,","))
+	    variable Ka = round(str2Num(StringFromList(3,name,",")))
+	    string SR = UpperStr(StringFromList(4,name,","))
+	    variable S = round(str2num (StringFromList(5,name,",")))!=0 
+	
+	    if (Ka < 0)
+	        return ""
+	    elseif (Ka==0 && S != 0)
+	        return ""
+	    endif
+	    
+	    variable Ka2 = Ka har2num(dKa) - char2num("Q")
+	    variable J, J2
+	
+	    strswitch (dJ)
+	        // Treat P and R the same so that P and R lines can be fit to same polynomial 
+	        case "P":
+	        case "R":
+	            if (M < 0)
+	                J = -M
+	                J2 = J-1
+	            else
+	                J = M-1
+	                J2 = J+1
+	            endif
+	            break
+	        case "Q":
+	            J = abs(M)
+	            J2 = J
+	            break
+	        default:
+	            return ""
+	            break
+	      endswitch
+	    
+	    if (Ka > J || Ka2 > J2)
+	        return ""
+	    endif
+	    
+	    Variable S2 = abs(S+J2-J)
+	    
+	    strswitch (SR)
+	        case "A":
+	            if (mod(abs(Ka2 - Ka), 2) != 0)
+	                return ""
+	            endif
+	            S2=mod(S2+1,2)
+	            break
+	        case "B":
+	            if (mod(abs(Ka2 - Ka), 2) != 1)
+	                return ""
+	            endif
+	            S2=mod(S2,2)
+	            break
+	        case "C":
+	            if (mod(abs(Ka2 - Ka), 2) != 1)
+	                return ""
+	            endif
+	            S2=mod(S2+1,2)
+	            break
+	        default:
+	            S2 = NaN
+	            break
+	    endswitch
+	
+	    if (Ka2==0 && S2 != 0)
+	        return ""
+	    endif
+	    Variable Kc = J - Ka + S
+	    Variable Kc2 = J2 - Ka2 + S2
+	    String res
+	    sprintf res, "%3d%3d%3d  1      %3d%3d%3d  0      ", J2, Ka2, Kc2, J, Ka, Kc
+	    return res
+	End
 
 This above code uses the Series Name wave to assign prolate asymmetric top quantum
 numbers.   The series name should be a list of the form _name, DJ, DK, Ka, SR, s_ where _DJ_ is "P",
@@ -1124,118 +960,62 @@ provided for external use.   There are no
 menu commands corresponding to K, U, or L but the flags can also be toggled
 with the listbox in the control bar of a Loomis-Wood plot.
 
-<p class=Subtopic>Loomis-Wood
-Toolbar
+### Loomis-Wood Toolbar
 
-<p class=Subtopic><!--[if gte vml 1]><v:shapetype
- id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t"
- path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
- <v:stroke joinstyle="miter"/>
- <v:formulas>
-  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
-  <v:f eqn="sum @0 1 0"/>
-  <v:f eqn="sum 0 0 @1"/>
-  <v:f eqn="prod @2 1 2"/>
-  <v:f eqn="prod @3 21600 pixelWidth"/>
-  <v:f eqn="prod @3 21600 pixelHeight"/>
-  <v:f eqn="sum @0 0 1"/>
-  <v:f eqn="prod @6 1 2"/>
-  <v:f eqn="prod @7 21600 pixelWidth"/>
-  <v:f eqn="sum @8 21600 0"/>
-  <v:f eqn="prod @7 21600 pixelHeight"/>
-  <v:f eqn="sum @10 21600 0"/>
- </v:formulas>
- <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
- <o:lock v:ext="edit" aspectratio="t"/>
-</v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:467.25pt;
- height:39pt'>
- <v:imagedata src="image001.png" o:title=""/>
-</v:shape><![endif]--><![if !vml]><img width=623 height=52
-src="image002.jpg" v:shapes="_x0000_i1025"><![endif]>
+![Loomis-Wood Toolbar](image001.png)
 
 P             
-    The point
-number of the selected line.  
-(Non-editable)
+    The point number of the selected line.  (Non-editable)
 
 Nu           
-    The frequency
-of the selected line.   (Non-editable)
+    The frequency of the selected line.   (Non-editable)
 
 dNu         
-    The residual of
-the selected line. (X-axis of plot)  
-(Non-editable)
+    The residual of the selected line. (X-axis of plot)  (Non-editable)
 
 W            
-    The width of
-the selected line.   (Non-editable)
+    The width of the selected line.   (Non-editable)
 
 I              
-    The
-intensity of the selected line.  
-(Non-editable)
+    The intensity of the selected line.  (Non-editable)
 
-M            
-    The _m_
-selected line.   (Y-axis of plot)<span
-style='mso-spacerun:yes'>  (Non-editable)
+M
+    The _m_ selected line.   (Y-axis of plot)  (Non-editable)
 
 dM          
-    The relative
-residual of the selected line.   (Non-editable)
+    The relative residual of the selected line.   (Non-editable)
 
-Current
-Series                  The current series
-being assigned.   Changing the series here
-is equivalent to **Series | Select a Series…<o:p></o:p>**
+Current Series
+    The current series being assigned.   Changing the series here is equivalent to **Series | Select a Series...**
 
 Order       
-    The order to
-which the current series will be fit.  
-Editing this value is equivalent to modifying Order on the **Data Sets
-| View Series List...** table.
+    The order to which the current series will be fit.  Editing this value is equivalent to modifying Order on the **Data Sets | View Series List...** table.
 
 Zoom      
-    The magnification
-on the triangle heights in the plot.  
-Increase this value to focus on weaker series.
+    The magnification on the triangle heights in the plot.  Increase this value to focus on weaker series.
 
 Assignments
-List Box       The assignments of the
-current line are listed in the list box on the right hand side of the toolbar.<span
-style='mso-spacerun:yes'>  This is where you can add a note to an
-assignment, as well as toggle the various flags associated with the assignment
-(akin to **K**, **U**, and **L** on the keyboard )
+List Box       The assignments of the current line are listed in the list box on the right hand side of the toolbar.  This is where you can add a note to an assignment, as well as toggle the various flags associated with the assignment (akin to **K**, **U**, and **L** on the keyboard )
 
-<p class=Subtopic>Function
-List
+## Function List
 
-The
-functions below are listed in the order they appear in the source code.<span
-style='mso-spacerun:yes'>  In addition, three slashes “///” are used to
-create comments corresponding to the headings below, allowing for quick
-searching.   Only functions used by the
-menus or various dependency formulas are non-static.<span
-style='mso-spacerun:yes'>  However, the procedure file defines LWA as a
-module name so static procedures are available using the module syntax.<span
-style='mso-spacerun:yes'>  For example:
+The functions below are listed in the order they appear in the source code.
+In addition, three slashes "///" are used to create comments corresponding to the headings below, allowing for quick
+searching.
+Only functions used by the menus or various dependency formulas are non-static.
+However, the procedure file defines LWA as a module name so static procedures are available using the module syntax.
+For example:
 
-<p class=CodeIndented>LWA#VMoveCursor(-1)
+     LWA#VMoveCursor(-1)
 
-This
-has been done to minimize the risk of namespace conflicts and to prevent the
-accidental use of some functions.   For
-example the above function returns an error message if the tow window is not a
+This has been done to minimize the risk of namespace conflicts and to prevent the
+accidental use of some functions.   For example the above function returns an error message if the tow window is not a
 Loomis-Wood plot.
 
-A
-description of most of the non-static functions can be found above.<span
-style='mso-spacerun:yes'>  The static functions are described (as
-needed) in the source code.
+A description of most of the non-static functions can be found above.
+The static functions are described (as needed) in the source code.
 
-<p class=Subtopic>Menu
-support functions:
+### Menu support functions:
 
 <p class=CodeIndented>static function/S OnLWmenuBuild()
 
