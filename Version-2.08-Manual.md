@@ -600,13 +600,13 @@ for the name of the folder.   Otherwise,
 the argument should be the path-free name of the folder to delete.  Before calling this command, all plot windows
 should be closed.
 
-**Data Sets | View Line List...*                                               ViewLineList()
+**Data Sets | View Line List...**                                               ViewLineList()
 
 This command will create a table of the waves in the Lines subfolder of the data set
 associated with the top LW plot.   This
 data should not be manually edited, but if editing is necessary, call the **Data Sets | Synchronize Series to Lines** command when finished.
 
-**Data Sets | View Series List...*                  (F8)                  ViewSeriesList()
+**Data Sets | View Series List...**                  (F8)                  ViewSeriesList()
 
 This command will create a table of the waves in the Series subfolder of the data
 set associated with the top LW plot.  
@@ -616,15 +616,11 @@ when finished.
 
 **Data Sets | Fit All Series**                           (Shift-F9)          FitAll()
 
-This
-command will fit each series in the Data Set and create a report in a notebook
-named LWresults.   The Command also
-creates a two-dimensional wave of the band coefficients in the Series folder
+This command will fit each series in the Data Set and create a report in a notebook
+named LWresults.   The Command also creates a two-dimensional wave of the band coefficients in the Series folder
 named BandCoeffTable.
 
-Data
-Sets | Extract Assignments...        
-    (F9)                  ExtractAssignments("")
+**Data Sets | Extract Assignments...**          (F9)                  ExtractAssignments("")
 
 This
 command will create a table containing a listing of the assigned lines in the
