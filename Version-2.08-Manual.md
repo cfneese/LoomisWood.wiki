@@ -237,12 +237,10 @@ in the Lines subfolder waves and _m_, _mask1_, _mask2_, _mask3_, and _note_ are 
 The first element in these waves applies to unassigned lines.
 This allows the color and shape of unassigned lines to be changed.
 
-The shape of a line is a hollow peak for Shape=0, a solid peak for Shape > 0 and
-invisible for Shape < 0.
+The shape of a line is a hollow peak for Shape=0, a solid peak for Shape > 0 and invisible for Shape < 0.
 Note that invisible lines can still be selected with the cursor.
-The color of a line is a number corresponding to RCG pair in the Colors wave.
-If a line is assigned multiple times, it will take its color and shape from the first series in the
-Lines.Assignments string.
+The color of a line is a number corresponding to RGB pair in the Colors wave.
+If a line is assigned multiple times, it will take its color and shape from the first series in the Lines:Assignments string.
 
 The Colors wave is a three-column wave containing RGB values.
 These values determine the colors associated with the Series:Color wave.
@@ -253,33 +251,21 @@ This wave can quickly be edited by selecting **Loomis-wood | Data Sets | Edit Co
 The Band2Poly and Poly2Band are the linear transformation matrices between the
 polynomial coefficients and rotational constants. With these matrices, curve
 fitting can be done using a polynomial and then the results transformed into
-rotational constants.   The default
-constants used are nu0, B", deltaB, D", deltaD, H" and
-deltaH".   If the user prefers a
-different set of constants (such as nu0, B", B', D", D', H", H')
-these two matrices can be edited.   The
-BandCoeffLabels text wave simply contains descriptions for the rotational
-constants.
+rotational constants.   The default constants used are nu0, B", deltaB, D", deltaD, H" and
+deltaH".   If the user prefers a different set of constants (such as nu0, B", B', D", D', H", H')
+these two matrices can be edited.
+The BandCoeffLabels text wave simply contains descriptions for the rotational constants.
 
-In
-addition to the above waves, the Loomis-Wood folder may contain a Plots folder
-(containing one or more plot folders), a SeriesFit folder, and/or an
-Assignments folder.
+In addition to the above waves, the Loomis-Wood folder may contain a Plots folder (containing one or more plot folders),
+a SeriesFit folder, and/or an Assignments folder.
 
-The
-add-in’s “assignment database” is comprised essentially of the Series:Data and
-Lines:Assignments waves.   By having the
-assignment information recorded both “by line” and “by series”, the add-in can
-quickly access assignment information.   A
-catch to this system is that any function that modifies assignments must change
-both of these waves.   If only one of
-these two waves is changed, the SynchronizeSeries2Lines() or
+The add-in’s "assignment database" is comprised essentially of the Series:Data and
+Lines:Assignments waves.   By having the assignment information recorded both “by line” and "by series", the add-in can
+quickly access assignment information.   A catch to this system is that any function that modifies assignments must change
+both of these waves.   If only one of these two waves is changed, the SynchronizeSeries2Lines() or
 SynchronizeLines2Series() functions can be used to recalculate the other wave.
 
-<p class=TopicBody>**<span style='mso-bidi-font-family:"Times New Roman"'>Warning:<span
-style='mso-spacerun:yes'>  It is very important not to manually edit the
-waves in the Lines subfolder.   Changing
-these waves can scramble assignments!!!<o:p></o:p>**</p>
+**Warning:  It is very important not to manually edit the waves in the Lines subfolder. Changing these waves can scramble assignments!!!**
 
 If one
 does need to edit the waves in the Lines subfolder, one should call *Loomis-wood
@@ -357,12 +343,10 @@ the user changes the Series:Name wave or changes the current series.
 
 Useful Data in the Loomis-Wood plot folder:
 
-There are several waves and variables created in the Loomis-Wood plot folder that may
-be useful to the user.   In particular, the user may wish to create dependencies to these variables to keep a graph of the original spectrum synchronized with a Loomis-Wood plot.<span
-style='mso-spacerun:yes'>  (See the chapter “<u><span style='color:blue'>Dependencies</u><span
-style='color:black'>” in the Igor manual for more information.)<span
-style='mso-spacerun:yes'>  Please note that these variables should be
-considered “read-only.”
+There are several waves and variables created in the Loomis-Wood plot folder that may be useful to the user.
+In particular, the user may wish to create dependencies to these variables to keep a graph of the original spectrum synchronized with a Loomis-Wood plot.
+(See the chapter "Dependencies" in the Igor manual for more information.)
+Please note that these variables should be considered "read-only."
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman";
 color:black'>The following list is the data most useful for creating other
@@ -742,115 +726,57 @@ mod(abs(Ka2 - Ka), 2) != 1)</p>
 
 <p class=CodeIndented><span style='mso-tab-count:3'>          S2=mod(S2+1,2)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          break</p>
+            break
+        default:
+            S2 = NaN
+            break
+    endswitch
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       default:</p>
+    if (Ka2==0 && S2 != 0)
+        return ""
+    endif
+    Variable Kc = J - Ka + S
+    Variable Kc2 = J2 - Ka2 + S2
+    String res
+    sprintf res, "%3d%3d%3d  1      %3d%3d%3d  0      ", J2, Ka2, Kc2, J, Ka, Kc
+    return res
+End
+`
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          S2 = NaN</p>
+This above code uses the Series Name wave to assign prolate asymmetric top quantum
+numbers.   The series name should be a list of the form _name, DJ, DK, Ka, SR, s_ where _DJ_ is "P",
+"Q", or "R", _DK_ is "P", "Q", or "R", etc., _SR_ is "A", "B", or "C", and _s_ = _Ka_ + _Kc_ -­ _J_.
+Using the above code as an example, it should be fairly easy to create an assignment function for any type
+of molecule.
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          break</p>
+Note that the data in this folder is not synchronized with the Loomis-Wood data set.
+Editing the data in this folder will not assign , unassign, mask, or unmask lines in the
+data set.
 
-<p class=CodeIndented>   endswitch<span
-style='mso-tab-count:1'> </p>
+## Troubleshooting
 
-<p class=CodeIndented><o:p>&nbsp;</o:p></p>
+If you have problems with the add-in, please try the following.
 
-<p class=CodeIndented>   if (Ka2==0
-&amp;&amp; S2 != 0)</p>
+1. If one of the add-in routines aborts, Igor may be left in one of the Loomis-Wood data folders. The telltale symptom of this problem is "missing" data.
+You can check the current data folder using the Data Browser, or simply change the datafolder by typing:
+`SetDataFolder root:` in the Command Window.
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       return
-""</p>
+2. If something goes wrong with the Loomis-Wood display, simply close the plot, then Create a New Loomis-Wood Plot
+from the Loomis-Wood menu.
+This can be done without losing any assignments, and will correct any problems created by
+bad constants or accidental user modifications of the graph or underling dependancies.
+(Often, you can reuse the existing plot folder name during this fix without any problems.)
 
-<p class=CodeIndented>   endif</p>
+3. The Loomis-Wood add-in will only display lines within a single monotonic region of the fit polynomial.
+(See Working with Band Heads.)
 
-<p class=CodeIndented>   </p>
+4. Most of the menu items in the **Loomis-Wood** menu are only available if the top graph is a Loomis-Wood plot.
+If a menu item is disabled, make sure you have a Loomis-Wood plot as the top graph.
 
-<p class=CodeIndented>   Variable Kc = J -
-Ka + S</p>
+5. If the Loomis-Wood plot does not respond to keystrokes, check to make sure the plot is the active
+window.   You may also find that the plot only responds to keystrokes when the mouse cursor is over the plot area.
 
-<p class=CodeIndented>   Variable Kc2 = J2
-- Ka2 + S2</p>
-
-<p class=CodeIndented>   </p>
-
-<p class=CodeIndented>   String res</p>
-
-<p class=CodeIndented>   sprintf res,
-"%3d%3d%3d   1%3d%3d%3d<span
-style='mso-spacerun:yes'>  0            
-", J2, Ka2, Kc2, J, Ka, Kc</p>
-
-<p class=CodeIndented>   return res</p>
-
-<p class=CodeIndented>End</p>
-
-<o:p>&nbsp;</o:p></p>
-
-This
-above code uses the Series Name wave to assign prolate asymmetric top quantum
-numbers.   The series name should be a
-list of the form _name, __<span style='font-family:Symbol;
-mso-bidi-font-family:Symbol'>DJ, __<span style='font-family:Symbol;
-mso-bidi-font-family:Symbol'>DK, Ka, SR, s_ where _<span
-style='font-family:Symbol;mso-bidi-font-family:Symbol'>DJ_ is “P”,
-”Q”, or “R”, _<span style='font-family:Symbol;mso-bidi-font-family:Symbol'>DK_
-is “P”, ”Q”, or “R”, etc., SR is “A”, ”B”, or “C”, and _s_ = _Ka_ + _Kc_
-­ _J_.   Using the above code as an
-example, it should be fairly easy to create an assignment function for any type
-of molecule.</p>
-
-<p class=TopicBody>Note that the data in this folder is not synchronized with
-the Loomis-Wood data set.   Editing the
-data in this folder will not assign , unassign, mask, or unmask lines in the
-data set.</p>
-
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Troubleshooting
-
-If you
-have problems with the add-in, please try the following.
-
-1.<span
-style='mso-tab-count:1'>     If one of the add-in routines aborts, Igor
-may be left in one of the Loomis-Wood data folders.<span
-style='mso-spacerun:yes'>  The telltale symptom of this problem is
-"missing" data.   You can check
-the current data folder using the Data Browser, or simply change the datafolder
-by typing:
-
-<p class=CodeIndented>SetDataFolder root:</p>
-
-in the
-Command Window.
-
-2.<span
-style='mso-tab-count:1'>     If something goes wrong with the
-Loomis-Wood display, simply close the plot, then Create a New Loomis-Wood Plot
-from the Loomis-Wood menu.   This can be
-done without losing any assignments, and will correct any problems created by
-bad constants or accidental user modifications of the graph or underling dependancies.<span
-style='mso-spacerun:yes'>  (Often, you can reuse the existing plot
-folder name during this fix without any problems.)
-
-3.<span
-style='mso-tab-count:1'>     The Loomis-Wood add-in will only display
-lines within a single monotonic region of the fit polynomial.<span
-style='mso-spacerun:yes'>  (See <u><span style='color:blue'>Working with
-Band Heads</u><span style='color:black'>.)
-
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman";
-color:black'>4.     Most of the menu items
-in the LoomisWood menu are only available if the top graph is a Loomis-Wood
-plot.   If a menu item is disabled, make
-sure you have a Loomis-Wood plot as the top graph.
-
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman";
-color:black'>5.     If the Loomis-Wood
-plot does not respond to keystrokes, check to make sure the plot is the active
-window.   You may also find that the plot
-only responds to keystrokes when the mouse cursor is over the plot area.
-
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Menu/Command
-Reference
+## Menu/Command Reference
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
 Sets | Create a New Loomis-Wood Data Set...<span style='mso-tab-count:2'>                               NewLWDataSet()
