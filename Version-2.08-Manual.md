@@ -1072,113 +1072,113 @@ All text used in dialogs is contained in strconstants at the top of the procedur
 
 1.00
      
-    Loomis-Wood Add-In first released.
+- Loomis-Wood Add-In first released.
 
 2.00         
 
-    LWA is no longer dependant on SetWindowExt XOP, but requires Igor 5.02.
-    LWA currently does not respond to wheel or double-click mouse events, because of this change.
-    However, it should be Mac compatible.
+- LWA is no longer dependant on SetWindowExt XOP, but requires Igor 5.02.
+  LWA currently does not respond to wheel or double-click mouse events, because of this change.
+  However, it should be Mac compatible.
 
 2.01         
 
-    Colors are now based upon a RGB color wave named M_Colors.
+- Colors are now based upon a RGB color wave named M_Colors.
         
-    The control bar of a Loomis-Wood plot is now a sub-window.
+- The control bar of a Loomis-Wood plot is now a sub-window.
                
-    A zoom feature was added.
+- A zoom feature was added.
                
-    Assignments are now tracked with text waves.
+- Assignments are now tracked with text waves.
                
-    More error handling was added to FitSeries.
+- More error handling was added to FitSeries.
      
-    Added Undo last fit.
+- Added Undo last fit.
                
-    All Make commands specify precision explicitly, preventing accidental use of single precision.
+- All Make commands specify precision explicitly, preventing accidental use of single precision.
 
 2.05
      
-    Reorganized data folder structures:
+- Reorganized data folder structures:
                
-    Waves that previously began with “Peak_” are now in the Lines subfolder. Waves that previously began with "Series_" are in the Series subfolder.   All plot folders are now within a Plots subfolder instead of in the base LW data folder.
-
+- Waves that previously began with “Peak_” are now in the Lines subfolder.
+  Waves that previously began with "Series_" are in the Series subfolder.
+  All plot folders are now within a Plots subfolder instead of in the base LW data folder.
                
-    Added structures and functions to create structures so that coding with the new
-folder structure is more transparent.
+- Added structures and functions to create structures so that coding with the new folder structure is more transparent.
                
-    Reorganized Loomis-Wood menu.
+- Reorganized Loomis-Wood menu.
              
-    Converted control bar of Loomis-Wood graphs to a subwindow.
+- Converted control bar of Loomis-Wood graphs to a subwindow.
 
 2.06
 
-    M_Colors renamed to just Colors and ColorNames wave removed.  The color names are now labels in the Colors wave.
+- M_Colors renamed to just Colors and ColorNames wave removed.  The color names are now labels in the Colors wave.
 
-    Added line breaks to strings used in dialogs.
+- Added line breaks to strings used in dialogs.
 
-    Added "Update Line List", "Synchronize Series to Lines", and "Synchronize Lines to Series" commands.
+- Added "Update Line List", "Synchronize Series to Lines", and "Synchronize Lines to Series" commands.
 
-    Rewrote code that creates Loomis-wood graph windows (in the NewLWplot function).
+- Rewrote code that creates Loomis-wood graph windows (in the NewLWplot function).
 
-    Implemented an assignment structure.
+- Implemented an assignment structure.
 
-    Added upper and lower state flags and note to assignments.
+- Added upper and lower state flags and note to assignments.
            
-    Added ListBox control to control bar.
+- Added ListBox control to control bar.
 
-    Added Create/Modify Comb waves to DoBandCoeffUpdate() function.
+- Added Create/Modify Comb waves to DoBandCoeffUpdate() function.
 
-    Added static GetFolders() function.
+- Added static GetFolders() function.
 
-    Added “Fit All” command.
+- Added “Fit All” command.
 
-    Added user enabled assignment function to “Extract Assignments” command.
+- Added user enabled assignment function to “Extract Assignments” command.
 
 2.07         
 
-    Reordered code and eliminated some old commented code.
+- Reordered code and eliminated some old commented code.
 
-    Added GetPlotList(), GetPlotFolderList()
+- Added GetPlotList(), GetPlotFolderList()
 
-    Implemented SeriesFit structure.   Modified FetchSeries(), ViewSeries(), and FitSeries()
+- Implemented SeriesFit structure.   Modified FetchSeries(), ViewSeries(), and FitSeries()
 
-    Edit Band Constants is now Undoable via UndoFit().
+- Edit Band Constants is now Undoable via UndoFit().
 
-    Added CompareFunctions() and FunctionList2().  Removed TestLWLabelProto() and LWLabelList()
+- Added CompareFunctions() and FunctionList2().  Removed TestLWLabelProto() and LWLabelList()
                
-    Added optional flag parameter to GetLinesStruct(), and GetSeriesStruct().  Removed GetLinesStruct2().
+- Added optional flag parameter to GetLinesStruct(), and GetSeriesStruct().  Removed GetLinesStruct2().
 
-    FIVEMAX_PEAKS_PER_PLOT can now be changed without recreating the Loomis-Wood plot
+- FIVEMAX_PEAKS_PER_PLOT can now be changed without recreating the Loomis-Wood plot
 
-    Added DoSeriesNameUpdate() and moved command that updates the Current Series popup from ChangeCurrentSeries() to DoSeriesNameUpdate().  Now the popup updates when Series:Name is edited.
+- Added DoSeriesNameUpdate() and moved command that updates the Current Series popup from ChangeCurrentSeries() to DoSeriesNameUpdate().  Now the popup updates when Series:Name is edited.
 
-    Edited DeleteSeries(). DeleteSeries() now uses SynchronizeLines2Series() simplifying the code.  DeleteSeries() also goes through all plots and adjusts CurrentSeries as needed.
+- Edited DeleteSeries(). DeleteSeries() now uses SynchronizeLines2Series() simplifying the code.  DeleteSeries() also goes through all plots and adjusts CurrentSeries as needed.
 
-    Added a Colors wave to the Assignments folder.
+- Added a Colors wave to the Assignments folder.
 
 2.08         
-    Table Windows are now named.
-    The name is the Data Set folder name + “_AL”, “_LL”, “_SL”, “_CS”, or “_CT”.
-    Each call to a view function no longer creates a new window.
+- Table Windows are now named.
+  The name is the Data Set folder name + “_AL”, “_LL”, “_SL”, “_CS”, or “_CT”.
+  Each call to a view function no longer creates a new window.
 
-    Fixed several problems relating to “backwards series” (dν/d_m_ < 0).
+- Fixed several problems relating to “backwards series” (dν/d_m_ < 0).
 
-    Killing Loomis-Wood plot now attempts to delete the plot folder.
-    This will quietly fail if the user has created any windows referencing the data in this folder.
+- Killing Loomis-Wood plot now attempts to delete the plot folder.
+  This will quietly fail if the user has created any windows referencing the data in this folder.
    
-    Implemented MatrixOp in several places for cleaner code.
+- Implemented MatrixOp in several places for cleaner code.
 
-    Changed LWLabelProto(), and modified ExtractAssignments() accordingly.
+- Changed LWLabelProto(), and modified ExtractAssignments() accordingly.
 
    
-    ExtractAssignments() now remembers last used Assignment Function.
+- ExtractAssignments() now remembers last used Assignment Function.
 
-    Added ChangeRegions() function and modified DoBandCoeffUpdate().
-    The Add-In now has a method to handle band heads.
+- Added ChangeRegions() function and modified DoBandCoeffUpdate().
+  The Add-In now has a method to handle band heads.
 
-    Added GetFitRes().
+- Added GetFitRes().
 
-    Series with Shape= -1 are now hidden.
+- Series with Shape= -1 are now hidden.
 
 ## To Do List
 * Feature to synchronize LW plot with spectrum plot. (Currently, this can be done manually by creating a dependency to the variables in the Plot folder.)
@@ -1194,5 +1194,3 @@ J. F. Scott and K. Narahari Rao _J. Mol. Spectrosc._ 20, 461-463 (1966).
 
 Brenda P. Winnewisser, Jürgen Reinstädtler, Koichi M. T. Yamada , and Jörg Behrend, 
 _J. Mol. Spectrosc._ 136, 12 (1989)
-
-
