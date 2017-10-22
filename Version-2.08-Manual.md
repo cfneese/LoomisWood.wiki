@@ -177,56 +177,38 @@ incorrect assignment.<o:p></o:p></span></p>
 style='mso-tab-count:1'>   </span>Once you have a series assigned or partially
 assigned, you can refine the rotational constants by performing a fit.<span
 style='mso-spacerun:yes'>  </span>Do this by selecting *Loomis-Wood | Series
-| Fit Current Series</b>.<o:p></o:p></span></p>
+| Fit Current Series*.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>11.<span
-style='mso-tab-count:1'>   </span>If the value of <i>m</i> is off
-(corresponding to misassignment of <i>J</i>), then the constants produced by
-the fit will be meaningless.<span style='mso-spacerun:yes'>  </span>To correct
-this, choose *Loomis-Wood | Series | M-Shift Current Series…</b>.<span
-style='mso-spacerun:yes'>  </span>You will be asked for a correction which will
-be added to the current <i>m</i> values of the current series.<o:p></o:p></span></p>
+11. If the value of _m_ is off (corresponding to misassignment of _J_), then the constants produced by
+the fit will be meaningless.
+To correct this, choose *Loomis-Wood | Series | M-Shift Current Series…*.
+You will be asked for a correction which will be added to the current _m_ values of the current series.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>12.<span
-style='mso-tab-count:1'>   </span>Repeat steps 7-11 to assign additional
-series.<span style='mso-spacerun:yes'>  </span>A complete list of assignments
-can be created by selecting *Loomis-Wood | Data Sets | Extract Assignments...</b>.<o:p></o:p></span></p>
+12. Repeat steps 7-11 to assign additional series.
+A complete list of assignments can be created by selecting *Loomis-Wood | Data Sets | Extract Assignments...*.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Working
-with Band Heads<o:p></o:p></span></p>
+## Working with Band Heads
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>When a
-series has a band head, the fitting function is no longer monotonic.<span
-style='mso-spacerun:yes'>  </span>Since the add-in relies on inversion of the
-fitting function to create the Loomis-Wood plot, this causes problems.<span
-style='mso-spacerun:yes'>  </span>To deal with this problem, the add-in
-calculates the regions of monotonicity of the fitting function.<span
-style='mso-spacerun:yes'>  </span>Initially, the add-in uses the region of
-monotonicity that includes <i>m</i>=0.<span style='mso-spacerun:yes'> 
-</span>The *Loomis-Wood | Plots | Change Region...</b> command can be used to
-select another region of monotonicity.<span style='mso-spacerun:yes'> 
-</span>Using this command, both sides of a band head can be assigned.<o:p></o:p></span></p>
+When a series has a band head, the fitting function is no longer monotonic.
+Since the add-in relies on inversion of the fitting function to create the Loomis-Wood plot, this causes problems.To deal with this problem, the add-in calculates the regions of monotonicity of the fitting function.
+Initially, the add-in uses the region of monotonicity that includes _m_=0.
+The *Loomis-Wood | Plots | Change Region...* command can be used to select another region of monotonicity.
+Using this command, both sides of a band head can be assigned.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Please
-note that when a series has a band head, the width of each line will get
-smaller as one approaches the band head.<span style='mso-spacerun:yes'> 
-</span>This gives the Loomis-Wood plot a triangular appearance.<span
-style='mso-spacerun:yes'>  </span>If you notice that a Loomis-Wood plot takes
-on a triangular or trapezoidal appearance, you can be pretty sure that your
-fitting function involves a band head.<o:p></o:p></span></p>
+Please note that when a series has a band head, the width of each line will get
+smaller as one approaches the band head.
+This gives the Loomis-Wood plot a triangular appearance.
+If you notice that a Loomis-Wood plot takes on a triangular or trapezoidal appearance, you can be pretty sure that your
+fitting function involves a band head.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Finally
-note that as one works away from a band head the distance between lines can
-become quite large.<span style='mso-spacerun:yes'>  </span>If this occurs the
-Loomis-Wood plot may become unreadable.<span style='mso-spacerun:yes'> 
-</span>To fix this, you should zoom in on the horizontal axis. <span
-style='mso-spacerun:yes'> </span>This cannot be done with the mouse (as the
+Finally note that as one works away from a band head the distance between lines can
+become quite large.  If this occurs the Loomis-Wood plot may become unreadable.
+To fix this, you should zoom in on the horizontal axis.  This cannot be done with the mouse (as the
 add-in overrides mouse input), but can be done via the *Graph* menu or the
-command line.<span style='mso-spacerun:yes'>  </span>Also, you may need to edit
-the value of the FIVEMAX_PEAKS_PER_PLOT constant in the procedure file.<o:p></o:p></span></p>
+command line.
+Also, you may need to edit the value of the FIVEMAX_PEAKS_PER_PLOT constant in the procedure file.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>How it
-Works<o:p></o:p></span></p>
+## How it Works
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
 Loomis-Wood Add-In makes extensive use of Igor's data folders.<span
