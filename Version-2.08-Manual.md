@@ -1066,17 +1066,17 @@ All text used in dialogs is contained in strconstants at the top of the procedur
 
 ## Revision Notes
 
-1.00
+### 1.00
      
 - Loomis-Wood Add-In first released.
 
-2.00         
+### 2.00         
 
 - LWA is no longer dependant on SetWindowExt XOP, but requires Igor 5.02.
   LWA currently does not respond to wheel or double-click mouse events, because of this change.
   However, it should be Mac compatible.
 
-2.01         
+### 2.01         
 
 - Colors are now based upon a RGB color wave named M_Colors.
         
@@ -1092,7 +1092,7 @@ All text used in dialogs is contained in strconstants at the top of the procedur
                
 - All Make commands specify precision explicitly, preventing accidental use of single precision.
 
-2.05
+### 2.05
      
 - Reorganized data folder structures:
                
@@ -1106,7 +1106,7 @@ All text used in dialogs is contained in strconstants at the top of the procedur
              
 - Converted control bar of Loomis-Wood graphs to a subwindow.
 
-2.06
+### 2.06
 
 - M_Colors renamed to just Colors and ColorNames wave removed.  The color names are now labels in the Colors wave.
 
@@ -1130,7 +1130,7 @@ All text used in dialogs is contained in strconstants at the top of the procedur
 
 - Added user enabled assignment function to “Extract Assignments” command.
 
-2.07         
+### 2.07         
 
 - Reordered code and eliminated some old commented code.
 
@@ -1152,7 +1152,7 @@ All text used in dialogs is contained in strconstants at the top of the procedur
 
 - Added a Colors wave to the Assignments folder.
 
-2.08         
+### 2.08         
 - Table Windows are now named.
   The name is the Data Set folder name + “_AL”, “_LL”, “_SL”, “_CS”, or “_CT”.
   Each call to a view function no longer creates a new window.
