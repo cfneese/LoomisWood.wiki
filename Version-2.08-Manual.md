@@ -134,16 +134,16 @@ Add the line
 `#include "LoomisWood"` 
 
 to the top of the procedure window.
-This will create the *Loomis-Wood* menu and make available all of the procedures associated with this add-in.
+This will create the **Loomis-Wood** menu and make available all of the procedures associated with this add-in.
 
-4. Create a Loomis-Wood data set by selecting *Loomis-Wood | Data Sets | Create a New Loomis-Wood Data Set...*.
+4. Create a Loomis-Wood data set by selecting **Loomis-Wood | Data Sets | Create a New Loomis-Wood Data Set...**.
 A dialog box will ask you for the name of the new folder, then a second dialog box will ask you to select the waves of your line listing.
 You can choose \_constant\_ if you do not have waves with line widths and/or line intensities.
 You can work with multiple data sets in the same Igor Experiment by creating multiple Loomis-Wood folders.
 
 5. A Loomis-Wood plot named "Plot0" will be created automatically.
 You can create multiple Loomis-Wood plots for the same Loomis-Wood folder by selecting
-*Loomis-Wood| Plots | Create a New Loomis-Wood Plot...*
+**Loomis-Wood| Plots | Create a New Loomis-Wood Plot...**
 A dialog box will ask you for the Loomis-Wood folder containing the data for the plot, and a name for the subfolder that will contain data specific to the new Loomis-Wood plot.
 
 6. In the new plot you will see the lines from your data set represented as triangles.
@@ -155,7 +155,7 @@ You can use the PageUp and PageDn keys to scroll the plot up or down to the regi
 
 7. Edit the band constants to make the
 Loomis-Wood plot match a series in your spectrum.
-Do this by choosing *Loomis-Wood | Plots | Edit Band Constants...*.
+Do this by choosing **Loomis-Wood | Plots | Edit Band Constants...**.
 Even if you do not have precise constants for your molecule, you will need to provide
 initial guesses for the band origin and rotational constants to get a
 meaningful display.
@@ -166,26 +166,20 @@ done so.
 If you cannot identify a series, you will need to go back to step 7 and refine your constants.
 
 9. The next step is to assign a series.
-Begin by creating a new series by choosing *Loomis-Wood | Series | Start a New Series...*.<span style='mso-spacerun:yes'> 
-</span>You will be asked to name the series and choose a color for the
-series.<span style='mso-spacerun:yes'>  </span>You can now assign the series by
-selecting the lines to assign with the cursor and pressing the Enter key.<span
-style='mso-spacerun:yes'>  </span>You can use the Delete key to remove an
-incorrect assignment.<o:p></o:p></span></p>
+Begin by creating a new series by choosing **Loomis-Wood | Series | Start a New Series...**.
+You will be asked to name the series and choose a color for the series.
+You can now assign the series by selecting the lines to assign with the cursor and pressing the Enter key. You can use the Delete key to remove an incorrect assignment.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>10.<span
-style='mso-tab-count:1'>   </span>Once you have a series assigned or partially
-assigned, you can refine the rotational constants by performing a fit.<span
-style='mso-spacerun:yes'>  </span>Do this by selecting *Loomis-Wood | Series
-| Fit Current Series*.
+10. Once you have a series assigned or partially assigned, you can refine the rotational constants by performing a fit.
+Do this by selecting **Loomis-Wood | Series | Fit Current Series**.
 
 11. If the value of _m_ is off (corresponding to misassignment of _J_), then the constants produced by
 the fit will be meaningless.
-To correct this, choose *Loomis-Wood | Series | M-Shift Current Series…*.
+To correct this, choose **Loomis-Wood | Series | M-Shift Current Series…**.
 You will be asked for a correction which will be added to the current _m_ values of the current series.
 
 12. Repeat steps 7-11 to assign additional series.
-A complete list of assignments can be created by selecting *Loomis-Wood | Data Sets | Extract Assignments...*.
+A complete list of assignments can be created by selecting **Loomis-Wood | Data Sets | Extract Assignments...**.
 
 ## Working with Band Heads
 
