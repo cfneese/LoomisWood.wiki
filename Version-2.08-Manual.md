@@ -1,19 +1,25 @@
 # Loomis-Wood Manual
 
 Loomis-Wood Add-In
+
 Version 2.08
+
 June 3, 2005
+
 Christopher F. Neese
+
 cfneese@uchicago.edu
+
 http://fermi.uchicago.edu/freeware/LoomisWood.shtml
 
 ## Contents
 
 var toc = require('markdown-toc');
-toc('# One\n\n# Two').content;
+toc('# Theory\n\n# License').content;
 
 - [Theory](#Theory)
-// License
+- [License](#License)
+
 // Features
 // System Requirements
 // Upgrading
