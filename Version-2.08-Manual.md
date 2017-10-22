@@ -864,13 +864,9 @@ Up       | Move Cursor Up
 Down     | Move Cursor Down
 Left     | Move Cursor Left
 Right    | Move Cursor Right
-
-The cursor can also be moved by single-clicking a line with the mouse.
-
+         | The cursor can also be moved by single-clicking a line with the mouse.
 PageUp/PageDn | Scroll Up/Down
-
-The graph can also be scrolled using the **Change M-axis Scaling...** (F7) command.
-
+              | The graph can also be scrolled using the **Change M-axis Scaling...** (F7) command.
 K        | Toggle Loomis-Wood Fit Flag
 U        | Toggle Upper State Fit Flag
 L        | Toggle Lower State Fit Flag
