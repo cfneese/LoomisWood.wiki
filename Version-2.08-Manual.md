@@ -128,11 +128,9 @@ If provided, these lists should be contained in separate 1D waves.
 The intensity wave should reflect absorption not transmission.
 Also, the values in the intensity wave should all be positive.
 
-3. Open the procedure window of your IGOR experiment. (Press Ctrl-M.)
+3. Open the procedure window of your Igor experiment. (Press Ctrl-M.)
 Add the line
-
 `#include "LoomisWood"` 
-
 to the top of the procedure window.
 This will create the **Loomis-Wood** menu and make available all of the procedures associated with this add-in.
 
@@ -186,7 +184,7 @@ A complete list of assignments can be created by selecting **Loomis-Wood | Data 
 When a series has a band head, the fitting function is no longer monotonic.
 Since the add-in relies on inversion of the fitting function to create the Loomis-Wood plot, this causes problems.To deal with this problem, the add-in calculates the regions of monotonicity of the fitting function.
 Initially, the add-in uses the region of monotonicity that includes _m_=0.
-The *Loomis-Wood | Plots | Change Region...* command can be used to select another region of monotonicity.
+The **Loomis-Wood | Plots | Change Region...** command can be used to select another region of monotonicity.
 Using this command, both sides of a band head can be assigned.
 
 Please note that when a series has a band head, the width of each line will get
@@ -204,434 +202,374 @@ Also, you may need to edit the value of the FIVEMAX_PEAKS_PER_PLOT constant in t
 
 ## How it Works
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-Loomis-Wood Add-In makes extensive use of Igor's data folders.<span
-style='mso-spacerun:yes'>  </span>By using data folders, the add-in is able to
-work with multiple data sets and plots within a single IGOR experiment
-file.<span style='mso-spacerun:yes'>  </span>An additional advantage is that
-the add-in will not accidentally conflict with the user’s other data.<span
-style='mso-spacerun:yes'>  </span>Users unfamiliar with data folders in Igor
-may want to skim the “<u><span style='color:blue'>Data Folders</span></u><span
-style='color:black'>” chapter in the Igor manual.<span
-style='mso-spacerun:yes'>  </span>The Add-In will create a folder named
-“root:LW”.<span style='mso-spacerun:yes'>  </span>(The name of this folder can
-be changed by modifying the BASE_FOLDER strconstant in the procedure
-file.)<span style='mso-spacerun:yes'>  </span>Within this folder the Add-In
-will create data set folder(s).<span style='mso-spacerun:yes'>  </span>All of
-the data that the add-in needs for a data set is stored within the data set
-folder.<o:p></o:p></span></span></p>
+The Loomis-Wood Add-In makes extensive use of Igor's data folders.
+By using data folders, the add-in is able to work with multiple data sets and plots within a single Igor experiment
+file.
+An additional advantage is that
+the add-in will not accidentally conflict with the user’s other data.
+Users unfamiliar with data folders in Igor may want to skim the “Data Folders” chapter in the Igor manual.
+The Add-In will create a folder named "root:LW".
+(The name of this folder can be changed by modifying the BASE_FOLDER strconstant in the procedure file.)
+Within this folder the Add-In will create data set folder(s).
+All of the data that the add-in needs for a data set is stored within the data set folder.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>The
-Loomis-Wood data set folder:<o:p></o:p></span></p>
+The Loomis-Wood data set folder:
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>When a
-new Loomis-Wood data set folder is created, the following subfolders and waves
-are created within that folder:<o:p></o:p></span></p>
+When a new Loomis-Wood data set folder is created, the following subfolders and waves
+are created within that folder:
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>        </span>Lines subfolder:<span
-style='mso-spacerun:yes'>  </span>Frequency, Intensity, Width, and Assignments<o:p></o:p></span></p>
+* Lines subfolder:
+    Frequency, Intensity, Width, and Assignments
+* Series subfolder:
+    Name, Color, Order, Data, and Shape
+* Band2Poly, Poly2Band, and BandCoeffLabels , and Colors
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>        </span>Series subfolder:<span
-style='mso-spacerun:yes'>  </span>Name, Color, Order, Data, and Shape<o:p></o:p></span></p>
+The waves in the Lines subfolder are copied from the line listing used to create the Loomis-Wood folder.
+The waves will be sorted by frequency. Assignments is a text wave reflecting assignments.
+An unassigned line will have an empty string in this wave, where as an assigned line will contain a semicolon-separated list of assignments, e.g. "1:-29,1,1,1,;3:10,1,1,1,".
+The assignments in this wave are of the form "series:m,mask1,mask2,mask3,note", where _series_ is the number
+of the series, _m_ is the polynomial index (related to _J_), and _mask1_, _mask2_, and _mask3_ are 1 or 0 depending on whether the line is used in fitting or not, and _note_ is a note about the assignment.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>        </span>Band2Poly, Poly2Band, and
-BandCoeffLabels , and Colors<o:p></o:p></span></p>
+The waves in the Series subfolder contain information on assigned series.
+In particular, Data is a text wave with a semicolon separated list of assignments.
+The assignments in this wave are of the form "pnt:m,mask1,mask2,mask3,note", where _pnt_ is the point number
+in the Lines subfolder waves and _m_, _mask1_, _mask2_, _mask3_, and _note_ are the same as above.
+The first element in these waves applies to unassigned lines.
+This allows the color and shape of unassigned lines to be changed.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-waves in the Lines subfolder are copied from the line listing used to create
-the Loomis-Wood folder.<span style='mso-spacerun:yes'>  </span>The waves will
-be sorted by frequency. Assignments is a text wave reflecting assignments.<span
-style='mso-spacerun:yes'>  </span>An unassigned line will have an empty string
-in this wave, where as an assigned line will contain a semicolon-separated list
-of assignments, e.g. &quot;1:-29,1,1,1,;3:10,1,1,1,&quot;.<span
-style='mso-spacerun:yes'>  </span>The assignments in this wave are of the form
-&quot;series:m,mask1,mask2,mask3,note&quot;, where <i>series</i> is the number
-of the series, <i>m</i> is the polynomial index (related to <i>J</i>), and <i>mask1,
-mask2, </i>and <i>mask3</i> are 1 or 0 depending on whether the line is used in
-fitting or not, and <i>note</i> is a note about the assignment.<o:p></o:p></span></p>
+The shape of a line is a hollow peak for Shape=0, a solid peak for Shape > 0 and
+invisible for Shape < 0.
+Note that invisible lines can still be selected with the cursor.
+The color of a line is a number corresponding to RCG pair in the Colors wave.
+If a line is assigned multiple times, it will take its color and shape from the first series in the
+Lines.Assignments string.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-waves in the Series subfolder contain information on assigned series.<span
-style='mso-spacerun:yes'>  </span>In particular, Data is a text wave with a
-semicolon separated list of assignments.<span style='mso-spacerun:yes'> 
-</span>The assignments in this wave are of the form
-&quot;pnt:m,mask1,mask2,mask3,note&quot;, where <i>pnt</i> is the point number
-in the Lines subfolder waves and <i>m</i>, <i>mask1, mask2, mask3,</i> and <i>note</i>
-are the same as above.<span style='mso-spacerun:yes'>  </span>The first element
-in these waves applies to unassigned lines.<span style='mso-spacerun:yes'> 
-</span>This allows the color and shape of unassigned lines to be changed.<o:p></o:p></span></p>
+The Colors wave is a three-column wave containing RGB values.
+These values determine the colors associated with the Series:Color wave.
+The labels of this wave contain the names for these colors.
+The first row in these waves is used by default for unassigned lines.
+This wave can quickly be edited by selecting **Loomis-wood | Data Sets | Edit Colors...**.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-shape of a line is a hollow peak for Shape=0, a solid peak for Shape &gt; 0 and
-invisible for Shape &lt; 0.<span style='mso-spacerun:yes'>  </span>Note that invisible
-lines can still be selected with the cursor.<span style='mso-spacerun:yes'> 
-</span>The color of a line is a number corresponding to RCG pair in the Colors
-wave.<span style='mso-spacerun:yes'>  </span>If a line is assigned multiple
-times, it will take its color and shape from the first series in the
-Lines.Assignments string.<o:p></o:p></span></p>
-
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-Colors wave is a three-column wave containing RGB values.<span
-style='mso-spacerun:yes'>  </span>These values determine the colors associated
-with the Series:Color wave.<span style='mso-spacerun:yes'>  </span>The labels
-of this wave contain the names for these colors.<span
-style='mso-spacerun:yes'>  </span>The first row in these waves is used by
-default for unassigned lines.<span style='mso-spacerun:yes'>  </span>This wave
-can quickly be edited by selecting Loomis-wood | Data Sets | Edit Colors...<o:p></o:p></span></p>
-
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-Band2Poly and Poly2Band are the linear transformation matrices between the
+The Band2Poly and Poly2Band are the linear transformation matrices between the
 polynomial coefficients and rotational constants. With these matrices, curve
 fitting can be done using a polynomial and then the results transformed into
-rotational constants.<span style='mso-spacerun:yes'>  </span>The default
-constants used are nu0, B&quot;, deltaB, D&quot;, deltaD, H&quot; and
-deltaH&quot;.<span style='mso-spacerun:yes'>  </span>If the user prefers a
-different set of constants (such as nu0, B&quot;, B', D&quot;, D', H&quot;, H')
-these two matrices can be edited.<span style='mso-spacerun:yes'>  </span>The
+rotational constants.   The default
+constants used are nu0, B", deltaB, D", deltaD, H" and
+deltaH".   If the user prefers a
+different set of constants (such as nu0, B", B', D", D', H", H')
+these two matrices can be edited.   The
 BandCoeffLabels text wave simply contains descriptions for the rotational
-constants.<o:p></o:p></span></p>
+constants.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>In
+In
 addition to the above waves, the Loomis-Wood folder may contain a Plots folder
 (containing one or more plot folders), a SeriesFit folder, and/or an
-Assignments folder.<o:p></o:p></span></p>
+Assignments folder.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
+The
 add-in’s “assignment database” is comprised essentially of the Series:Data and
-Lines:Assignments waves.<span style='mso-spacerun:yes'>  </span>By having the
+Lines:Assignments waves.   By having the
 assignment information recorded both “by line” and “by series”, the add-in can
-quickly access assignment information.<span style='mso-spacerun:yes'>  </span>A
+quickly access assignment information.   A
 catch to this system is that any function that modifies assignments must change
-both of these waves.<span style='mso-spacerun:yes'>  </span>If only one of
+both of these waves.   If only one of
 these two waves is changed, the SynchronizeSeries2Lines() or
-SynchronizeLines2Series() functions can be used to recalculate the other wave.<o:p></o:p></span></p>
+SynchronizeLines2Series() functions can be used to recalculate the other wave.
 
-<p class=TopicBody><b><span style='mso-bidi-font-family:"Times New Roman"'>Warning:<span
-style='mso-spacerun:yes'>  </span>It is very important not to manually edit the
-waves in the Lines subfolder.<span style='mso-spacerun:yes'>  </span>Changing
-these waves can scramble assignments!!!<o:p></o:p></span></b></p>
+<p class=TopicBody>**<span style='mso-bidi-font-family:"Times New Roman"'>Warning:<span
+style='mso-spacerun:yes'>  It is very important not to manually edit the
+waves in the Lines subfolder.   Changing
+these waves can scramble assignments!!!<o:p></o:p>**</p>
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>If one
+If one
 does need to edit the waves in the Lines subfolder, one should call *Loomis-wood
-| Data Sets | Synchronize Series to Lines</b> when finished.<span
-style='mso-spacerun:yes'>  </span>This routine will sort the waves and update
+| Data Sets | Synchronize Series to Lines** when finished.<span
+style='mso-spacerun:yes'>  This routine will sort the waves and update
 the Series folder so that the Loomis-Wood add-in continues to function.<span
-style='mso-spacerun:yes'>  </span>Even with this function, functionality can be
-lost if one is not careful.<span style='mso-spacerun:yes'>  </span>Make sure
-your experiment is saved before trying this!!!<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  Even with this function, functionality can be
+lost if one is not careful.   Make sure
+your experiment is saved before trying this!!!
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>An
+An
 alternative to manually editing the Lines subfolder is the *Data Sets |
-Update Line List...</b> command.<span style='mso-spacerun:yes'>  </span>This
+Update Line List...** command.   This
 command is provided for situations where the line list is not static.<span
-style='mso-spacerun:yes'>  </span>For example, if the user wants to measure
+style='mso-spacerun:yes'>  For example, if the user wants to measure
 lines as the assignment progresses you would call this function each time you
-measured new lines.<o:p></o:p></span></p>
+measured new lines.
 
-<p class=TopicBody><b><span style='mso-bidi-font-family:"Times New Roman"'>The
+<p class=TopicBody>**<span style='mso-bidi-font-family:"Times New Roman"'>The
 waves in the Series subfolder may be edited but should not be sorted or
-redimensioned.<span style='mso-spacerun:yes'>  </span>The Data wave in the
-Series subfolder should not be manually edited.<o:p></o:p></span></b></p>
+redimensioned.   The Data wave in the
+Series subfolder should not be manually edited.<o:p></o:p>**</p>
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>If one
+If one
 does need to sort the waves in his folder, run the *Loomis-wood | Data Sets |
-Synchronize Lines to Series</b> when finished.<span style='mso-spacerun:yes'> 
-</span>Again make sure your experiment is saved before trying this!!!<o:p></o:p></span></p>
+Synchronize Lines to Series** when finished.  
+Again make sure your experiment is saved before trying this!!!
 
 Band2Poly and Poly2Band may be edited, but they must be matrix inverses of each other.
 
 The Loomis-Wood plot folder:
 
 A Loomis-Wood plot folder contains the waves used to render a Loomis-Wood
-plot.<span style='mso-spacerun:yes'>  </span>In particular, each plot has a
+plot.   In particular, each plot has a
 wave named BandCoeff that contains the rotational constants used to create the
-Loomis-Wood plot.<span style='mso-spacerun:yes'>  </span>A Loomis-Wood folder
+Loomis-Wood plot.   A Loomis-Wood folder
 can contain multiple Loomis-Wood folders so that different plots of the same
-data set can be shown concurrently.<span style='mso-spacerun:yes'>  </span>Four
+data set can be shown concurrently.   Four
 dependency formulas keep the data in the Loomis-Wood plot folder synchronized so
-that the display is accurate:<o:p></o:p></span></p>
+that the display is accurate:
 
-<p class=CodeIndented>BandCoeffUpdate := DoBandCoeffUpdate(BandCoeff)</p>
+`BandCoeffUpdate := DoBandCoeffUpdate(BandCoeff)
 
-<p class=CodeIndented>TriangleUpdate := DoTriangleUpdate(Line_LWm,
-::Lines:Assignments, ::Series:Color,</p>
+TriangleUpdate := DoTriangleUpdate(Line_LWm,::Lines:Assignments, ::Series:Color, ::Series:Shape, StartM, EndM, Zoom)
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>::Series:Shape,
-StartM, EndM, Zoom)</p>
+SeriesOrder := DoSeriesOrderUpdate(::Series:Order, CurrentSeries)
 
-<p class=CodeIndented>SeriesOrder := DoSeriesOrderUpdate(::Series:Order, CurrentSeries)</p>
+SeriesNameUpdate := DoSeriesNameUpdate(::Series:Name, CurrentSeries)`
 
-<p class=CodeIndented>SeriesNameUpdate := DoSeriesNameUpdate(::Series:Name,
-CurrentSeries)</p>
+The use of dependencies to keep the Loomis-Wood plot accurate is important, since the
+data that trigger these dependencies are not necessarily changed programmatically.
 
-<p class=CodeIndented><o:p>&nbsp;</o:p></p>
+DoBandCoeffUpdate calculates Line_LWm and Line_DF (delta frequency) whenever BandCoeff
+changes.   The Loomis-Wood plot is essentially a scatter plot of Line_LWm vs. Line_DF.
+Since BandCoeff changes rather infrequently, Line_LWm and Line_DF can be calculated completely whenever BandCoeff changes, without performance degradation.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The use
-of dependencies to keep the Loomis-Wood plot accurate is important, since the
-data that trigger these dependencies are not necessarily changed
-programmatically.<o:p></o:p></span></p>
-
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>DoBandCoeffUpdate
-calculates Line_LWm and Line_DF (delta frequency) whenever BandCoeff
-changes.<span style='mso-spacerun:yes'>  </span>The Loomis-Wood plot is
-essentially a scatter plot of Line_LWm vs. Line_DF.<span
-style='mso-spacerun:yes'>  </span>Since BandCoeff changes rather infrequently,
-Line_LWm and Line_DF can be calculated completely whenever BandCoeff changes,
-without performance degradation.<o:p></o:p></span></p>
-
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>However,
-in order to get the triangle line shape that reflects intensity, width, and
+However, in order to get the triangle line shape that reflects intensity, width, and
 assignment in the Loomis-Wood plot, we actually plot Triangle_Yup,
 Triangle_Ydown vs Triangle_X, with the mode of Triangle_Yup set to Fill to
-Next.<span style='mso-spacerun:yes'>  </span>The Triangle_ waves (including
-Triangle_Color) are calculated by DoTriangleUpdate.<o:p></o:p></span></p>
+Next.   The Triangle_ waves (including Triangle_Color) are calculated by DoTriangleUpdate.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>DoTriangleUpdate
-executes whenever the ::Lines:Assignments wave is changed.<span
-style='mso-spacerun:yes'>  </span>This occurs whenever an assignment is made,
-changed or removed.<span style='mso-spacerun:yes'>  </span>The response of
+DoTriangleUpdate executes whenever the ::Lines:Assignments wave is changed.
+This occurs whenever an assignment is made, changed or removed.   The response of
 making an assignment must be rapid, hence this function must execute as quickly
-as possible.<span style='mso-spacerun:yes'>  </span>Thus, the Triangle_ waves
-do not contain information to render the entire line list, but just the portion
-of the line list that is to be displayed.<span style='mso-spacerun:yes'> 
-</span>Furthermore, the size of these waves is fixed at
-FIVEMAX_PEAKS_PER_PLOT.<span style='mso-spacerun:yes'>  </span>Redimensioning
-the Triangle_ waves takes too much time.<o:p></o:p></span></p>
+as possible.   Thus, the Triangle_ waves do not contain information to render the entire line list, but just the portion of the line list that is to be displayed.  
+Furthermore, the size of these waves is fixed at FIVEMAX_PEAKS_PER_PLOT.
+Redimensioning the Triangle_ waves takes too much time.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-DoSeriesOrderUpdate() function updates the SeriesOrder variable whenever the
-user changes the Series:Order wave or changes the current series.<span
-style='mso-spacerun:yes'>  </span>This is done so that the order SetVariable
-control of the Loomis-Wood plot can reference a variable (SeriesOrder) instead
-of an element of a wave (::Series:Order[CurrentSeries]).<span
-style='mso-spacerun:yes'>  </span><o:p></o:p></span></p>
+The DoSeriesOrderUpdate() function updates the SeriesOrder variable whenever the
+user changes the Series:Order wave or changes the current series.
+This is done so that the order SetVariable control of the Loomis-Wood plot can reference a variable (SeriesOrder) instead of an element of a wave (::Series:Order[CurrentSeries]).
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-DoSeriesNameUpdate() function updates the current series popup menu whenever
-the user changes the Series:Name wave or changes the current series.<o:p></o:p></span></p>
+The DoSeriesNameUpdate() function updates the current series popup menu whenever
+the user changes the Series:Name wave or changes the current series.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Useful
-Data in the Loomis-Wood plot folder:<o:p></o:p></span></p>
+Useful Data in the Loomis-Wood plot folder:
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>There
-are several waves and variables created in the Loomis-Wood plot folder that may
-be useful to the user.<span style='mso-spacerun:yes'>  </span>In particular,
-the user may wish to create dependencies to these variables to keep a graph of
-the original spectrum synchronized with a Loomis-Wood plot.<span
-style='mso-spacerun:yes'>  </span>(See the chapter “<u><span style='color:blue'>Dependencies</span></u><span
+There are several waves and variables created in the Loomis-Wood plot folder that may
+be useful to the user.   In particular, the user may wish to create dependencies to these variables to keep a graph of the original spectrum synchronized with a Loomis-Wood plot.<span
+style='mso-spacerun:yes'>  (See the chapter “<u><span style='color:blue'>Dependencies</u><span
 style='color:black'>” in the Igor manual for more information.)<span
-style='mso-spacerun:yes'>  </span>Please note that these variables should be
-considered “read-only.”<o:p></o:p></span></span></p>
+style='mso-spacerun:yes'>  Please note that these variables should be
+considered “read-only.”
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman";
 color:black'>The following list is the data most useful for creating other
-displays.<span style='mso-spacerun:yes'>  </span>The data in the SeriesFit and
-Assignments folders (described below) will also be useful.<o:p></o:p></span></p>
+displays.   The data in the SeriesFit and
+Assignments folders (described below) will also be useful.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>startNu,
-endNu<span style='mso-tab-count:1'>                 </span>The starting and
-ending frequency of the Loomis-Wood plot.<span style='mso-spacerun:yes'> 
-</span>Note that endNu &lt; startNu is possible when d</span><span
-style='font-family:Symbol;mso-bidi-font-family:Symbol'>n</span>/d<i>m</i> &lt;
+endNu                 The starting and
+ending frequency of the Loomis-Wood plot.  
+Note that endNu &lt; startNu is possible when d<span
+style='font-family:Symbol;mso-bidi-font-family:Symbol'>n/d_m_ &lt;
 0.</p>
 
-<p class=KeyList>startM, endM<span style='mso-tab-count:1'>                    </span>The
-starting and ending <i>m</i> of the Loomis-Wood plot.</p>
+<p class=KeyList>startM, endM                    The
+starting and ending _m_ of the Loomis-Wood plot.</p>
 
-<p class=KeyList>startP, endP<span style='mso-tab-count:1'>                     </span>The
+<p class=KeyList>startP, endP                     The
 start and ending point numbers of the lines drawn in the Loomis-Wood plot.<span
-style='mso-spacerun:yes'>  </span>Note that the number of lines drawn is
+style='mso-spacerun:yes'>  Note that the number of lines drawn is
 limited by the constant FIVEMAX_PEAKS_PER_PLOT.</p>
 
-<p class=KeyList>minNu, maxNu<span style='mso-tab-count:1'>                  </span>The
+<p class=KeyList>minNu, maxNu                  The
 current frequency limits of monotonicity of the fitting polynomial.<span
-style='mso-spacerun:yes'>  </span>Note that if d<span style='font-family:Symbol;
-mso-bidi-font-family:Symbol'>n</span>/d<i>m</i> &lt; 0, minNu corresponds to
+style='mso-spacerun:yes'>  Note that if d<span style='font-family:Symbol;
+mso-bidi-font-family:Symbol'>n/d_m_ &lt; 0, minNu corresponds to
 maxM and maxNu corresponds to minNu.</p>
 
-<p class=KeyList>minM, maxM<span style='mso-tab-count:1'>                    </span>The
-current <i>m</i> limits of monotonicity of the polynomial.</p>
+<p class=KeyList>minM, maxM                    The
+current _m_ limits of monotonicity of the polynomial.</p>
 
-<p class=KeyList>minP, maxP<span style='mso-tab-count:1'>                     </span>The
+<p class=KeyList>minP, maxP                     The
 first and last point number (from the Lines data folder) that are within the
 limits of monotonicity.</p>
 
-<p class=KeyList>lwCursor_P<span style='mso-tab-count:1'>                      </span>The
+<p class=KeyList>lwCursor_P                      The
 point number of the line selected by the Loomis-wood cursor.</p>
 
-<p class=KeyList>lwCursor_M<span style='mso-tab-count:1'>                      </span>The
-<i>m</i> value of the line selected by the Loomis-wood cursor.</p>
+<p class=KeyList>lwCursor_M                      The
+_m_ value of the line selected by the Loomis-wood cursor.</p>
 
-<p class=KeyList>lwCursor_Nu<span style='mso-tab-count:1'>                     </span>The
+<p class=KeyList>lwCursor_Nu                     The
 frequency of the line selected by the Loomis-wood cursor.</p>
 
-<p class=KeyList>lwCursor_dNu<span style='mso-tab-count:1'>                   </span>The
+<p class=KeyList>lwCursor_dNu                   The
 residual of the line selected by the Loomis-wood cursor.<span
-style='mso-spacerun:yes'>  </span>(this is the horizontal axis of the
+style='mso-spacerun:yes'>  (this is the horizontal axis of the
 Loomis-Wood plot.)</p>
 
-<p class=KeyList>lwCursor_I<span style='mso-tab-count:1'>                        </span>The
+<p class=KeyList>lwCursor_I                        The
 intensity of the line selected by the Loomis-wood cursor.</p>
 
-<p class=KeyList>lwCursor_W<span style='mso-tab-count:1'>                      </span>The
+<p class=KeyList>lwCursor_W                      The
 width of the line selected by the Loomis-wood cursor.</p>
 
-<p class=KeyList>CombX<span style='mso-tab-count:1'>                            </span>The
-frequency values of the fitting polynomial.<span style='mso-spacerun:yes'> 
-</span>Append CombY vs CombX to a graph of the spectrum and set the mode to
+<p class=KeyList>CombX                            The
+frequency values of the fitting polynomial.  
+Append CombY vs CombX to a graph of the spectrum and set the mode to
 sticks to zero to show the fitting polynomial on the original spectrum</p>
 
-<p class=KeyList>CombY<span style='mso-tab-count:1'>                            </span>A
+<p class=KeyList>CombY                            A
 wave of ones of the same length as CombX.</p>
 
-<p class=KeyList>CombM<span style='mso-tab-count:1'>                           </span>The
-<i>m</i> values corresponding do CombX.</p>
+<p class=KeyList>CombM                           The
+_m_ values corresponding do CombX.</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>The
-SeriesFit folder:<o:p></o:p></span></p>
+SeriesFit folder:
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-SeriesFit folder is where data for a series is extracted for the <b>Series |
-View Current Series…</b> and <b>Series | Fit Current Series</b> commands.<span
-style='mso-spacerun:yes'>  </span>In this folder, you will find the following
-waves:<o:p></o:p></span></p>
+The
+SeriesFit folder is where data for a series is extracted for the **Series |
+View Current Series…** and **Series | Fit Current Series** commands.<span
+style='mso-spacerun:yes'>  In this folder, you will find the following
+waves:
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Frequency<span
-style='mso-tab-count:1'>                        </span>the frequency of the
-line.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                        the frequency of the
+line.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Intensity<span
-style='mso-tab-count:1'>                           </span>the intensity of the
-line.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                           the intensity of the
+line.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Width<span
-style='mso-tab-count:1'>                               </span>the width of the
-line.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                               the width of the
+line.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>theM<span
-style='mso-tab-count:1'>                                </span>the y-axis of
-the Loomis-Wood plot<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                the y-axis of
+the Loomis-Wood plot
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Select<span
-style='mso-tab-count:1'>                              </span>a flag indicating
-whether this line will used in fitting.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                              a flag indicating
+whether this line will used in fitting.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Residual<span
-style='mso-tab-count:1'>                          </span>the x-axis of the
-Loomis-Wood plot<o:p></o:p></span></p>
+style='mso-tab-count:1'>                          the x-axis of the
+Loomis-Wood plot
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>If the
-series is fit, the following waves will contain the results of the fit:<o:p></o:p></span></p>
+If the
+series is fit, the following waves will contain the results of the fit:
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>M_Correl<span
-style='mso-tab-count:1'>                          </span>the correlation matrix<o:p></o:p></span></p>
+style='mso-tab-count:1'>                          the correlation matrix
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>M_Covar<span
-style='mso-tab-count:1'>                          </span>the covariance matrix<o:p></o:p></span></p>
+style='mso-tab-count:1'>                          the covariance matrix
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>W_Coef<span
-style='mso-tab-count:1'>                           </span>the coefficients of
-the fit<o:p></o:p></span></p>
+style='mso-tab-count:1'>                           the coefficients of
+the fit
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>W_Sigma<span
-style='mso-tab-count:1'>                         </span>the error in the
-coefficients of the fit<o:p></o:p></span></p>
+style='mso-tab-count:1'>                         the error in the
+coefficients of the fit
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'><o:p>&nbsp;</o:p></span></p>
+<o:p>&nbsp;</o:p></p>
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Note
+Note
 the data in this folder is not synchronized with the Loomis-Wood data set.<span
-style='mso-spacerun:yes'>  </span>Editing the data in this folder will not
-assign , unassign, mask, or unmask lines in the data set.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  Editing the data in this folder will not
+assign , unassign, mask, or unmask lines in the data set.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>The
-Assignments folder:<o:p></o:p></span></p>
+Assignments folder:
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-Assignments folder is where the data from the <b>Data Sets | Extract
-Assignments…</b> command is collected.<span style='mso-spacerun:yes'> 
-</span>(The waves in this folder must be updated manually using the Extract
-Assignments command.)<span style='mso-spacerun:yes'>  </span>When the user
+The
+Assignments folder is where the data from the **Data Sets | Extract
+Assignments…** command is collected.  
+(The waves in this folder must be updated manually using the Extract
+Assignments command.)   When the user
 selects Extract Assignments, a dialog will ask for an Assignment Function.<span
-style='mso-spacerun:yes'>  </span>This function is user supplied and must use
-the following prototype:<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  This function is user supplied and must use
+the following prototype:
 
 <p class=CodeIndented>function LWLabelProto(a, s)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>STRUCT
+<p class=CodeIndented>   STRUCT
 AssignmentListStruct &amp;a</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>STRUCT
+<p class=CodeIndented>   STRUCT
 SeriesStruct &amp;s</p>
 
 <p class=CodeIndented>end</p>
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>By
+By
 implementing this function, the Extract Assignments command can generate a
 complete set of quantum numbers compatible with other fitting programs such as
-CALFIT.<span style='mso-spacerun:yes'>  </span>Some example code is: <o:p></o:p></span></p>
+CALFIT.   Some example code is: 
 
 <p class=CodeIndented>function ProlateAsym(a, s)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>STRUCT
+<p class=CodeIndented>   STRUCT
 AssignmentListStruct &amp;a</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>STRUCT SeriesStruct
+<p class=CodeIndented>   STRUCT SeriesStruct
 &amp;s</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span></p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>variable i, imax,
+<p class=CodeIndented>   variable i, imax,
 freq, weight</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>imax =
+<p class=CodeIndented>   imax =
 numpnts(a.Frequency)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span></p>
+<p class=CodeIndented>   </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>string DF =
+<p class=CodeIndented>   string DF =
 GetDataFolder(1)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>SetDataFolder
+<p class=CodeIndented>   SetDataFolder
 GetWavesDataFolder(a.Frequency, 1)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>Make/T/O/N=(imax)
+<p class=CodeIndented>   Make/T/O/N=(imax)
 QN_US, QN_LS</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>SetDataFolder DF</p>
+<p class=CodeIndented>   SetDataFolder DF</p>
 
 <p class=CodeIndented><o:p>&nbsp;</o:p></p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>string QN</p>
+<p class=CodeIndented>   string QN</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>for (i=0 ; i &lt;
+<p class=CodeIndented>   for (i=0 ; i &lt;
 imax ; i += 1)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span><span
-style='mso-tab-count:1'>   </span>freq = a.Frequency[i]</p>
+<p class=CodeIndented>   <span
+style='mso-tab-count:1'>   freq = a.Frequency[i]</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>weight =
+<p class=CodeIndented><span style='mso-tab-count:2'>       weight =
 a.LSmask[i] &amp;&amp; a.USmask[i]</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>QN =
+<p class=CodeIndented><span style='mso-tab-count:2'>       QN =
 ProlateAsymQN(s.Name[a.SeriesIndex[i]], a.theM[i])</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>QN_US[i] =
+<p class=CodeIndented><span style='mso-tab-count:2'>       QN_US[i] =
 QN[0,11]</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>QN_LS[i] =
+<p class=CodeIndented><span style='mso-tab-count:2'>       QN_LS[i] =
 QN[12,23]</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>sprintf QN,
-&quot;%s %14.6f %14.6f %15.6f&quot;, QN, freq, -0.001, weight</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       sprintf QN,
+"%s %14.6f %14.6f %15.6f", QN, freq, -0.001, weight</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>a.Assignment[i]
+<p class=CodeIndented><span style='mso-tab-count:2'>       a.Assignment[i]
 = QN</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>endfor</p>
+<p class=CodeIndented>   endfor</p>
 
 <p class=CodeIndented>end</p>
 
@@ -639,644 +577,644 @@ QN[12,23]</p>
 
 <p class=CodeIndented>Function/S ProlateAsymQN(name, m)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>string name</p>
+<p class=CodeIndented>   string name</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>variable m</p>
+<p class=CodeIndented>   variable m</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span></p>
+<p class=CodeIndented>   </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>if (
-ItemsInList(name,&quot;,&quot;) != 6 )</p>
+<p class=CodeIndented>   if (
+ItemsInList(name,",") != 6 )</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>return
-&quot;&quot;</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       return
+""</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>endif</p>
+<p class=CodeIndented>   endif</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span></p>
+<p class=CodeIndented>   </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>string dKa =
-UpperStr(StringFromList(1,name,&quot;,&quot;))</p>
+<p class=CodeIndented>   string dKa =
+UpperStr(StringFromList(1,name,","))</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>string dJ =
-UpperStr(StringFromList(2,name,&quot;,&quot;))</p>
+<p class=CodeIndented>   string dJ =
+UpperStr(StringFromList(2,name,","))</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>variable Ka =
-round(str2Num(StringFromList(3,name,&quot;,&quot;)))</p>
+<p class=CodeIndented>   variable Ka =
+round(str2Num(StringFromList(3,name,",")))</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>string SR =
-UpperStr(StringFromList(4,name,&quot;,&quot;))</p>
+<p class=CodeIndented>   string SR =
+UpperStr(StringFromList(4,name,","))</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>variable S =
-round(str2num (StringFromList(5,name,&quot;,&quot;)))!=0</p>
+<p class=CodeIndented>   variable S =
+round(str2num (StringFromList(5,name,",")))!=0</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span></p>
+<p class=CodeIndented>   </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>if (Ka &lt; 0)</p>
+<p class=CodeIndented>   if (Ka &lt; 0)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>return
-&quot;&quot;</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       return
+""</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>elseif (Ka==0
+<p class=CodeIndented>   elseif (Ka==0
 &amp;&amp; S != 0)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>return
-&quot;&quot;</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       return
+""</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>endif</p>
+<p class=CodeIndented>   endif</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span></p>
+<p class=CodeIndented>   </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>variable Ka2 = Ka
-+ char2num(dKa) - char2num(&quot;Q&quot;)</p>
+<p class=CodeIndented>   variable Ka2 = Ka
++ char2num(dKa) - char2num("Q")</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>variable J, J2</p>
+<p class=CodeIndented>   variable J, J2</p>
 
 <p class=CodeIndented><o:p>&nbsp;</o:p></p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>strswitch (dJ)</p>
+<p class=CodeIndented>   strswitch (dJ)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>// Treat P
+<p class=CodeIndented><span style='mso-tab-count:2'>       // Treat P
 and R the same so that P and R lines can be fir to same polynomial </p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>case
-&quot;P&quot;:</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       case
+"P":</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>case
-&quot;R&quot;:</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       case
+"R":</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>if (M &lt;
+<p class=CodeIndented><span style='mso-tab-count:3'>          if (M &lt;
 0)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:4'>              </span>J = -M</p>
+<p class=CodeIndented><span style='mso-tab-count:4'>              J = -M</p>
 
-<p class=CodeIndented><span style='mso-tab-count:4'>              </span>J2 =
+<p class=CodeIndented><span style='mso-tab-count:4'>              J2 =
 J-1</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>else</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          else</p>
 
-<p class=CodeIndented><span style='mso-tab-count:4'>              </span>J =
+<p class=CodeIndented><span style='mso-tab-count:4'>              J =
 M-1</p>
 
-<p class=CodeIndented><span style='mso-tab-count:4'>              </span>J2 =
+<p class=CodeIndented><span style='mso-tab-count:4'>              J2 =
 J+1</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>endif</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          endif</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span><span
-style='mso-tab-count:2'>       </span>break</p>
+<p class=CodeIndented>   <span
+style='mso-tab-count:2'>       break</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>case
-&quot;Q&quot;:</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       case
+"Q":</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>J = abs(M)</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          J = abs(M)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>J2 = J</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          J2 = J</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>break</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          break</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>default:</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       default:</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>return
-&quot;&quot;</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          return
+""</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>break</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          break</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>endswitch</p>
+<p class=CodeIndented>   endswitch</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span></p>
+<p class=CodeIndented>   </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>if (Ka &gt; J ||
+<p class=CodeIndented>   if (Ka &gt; J ||
 Ka2 &gt; J2)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>return
-&quot;&quot;</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       return
+""</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>endif</p>
+<p class=CodeIndented>   endif</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span></p>
+<p class=CodeIndented>   </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>Variable S2 =
+<p class=CodeIndented>   Variable S2 =
 abs(S+J2-J)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>strswitch (SR)</p>
+<p class=CodeIndented>   strswitch (SR)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>case
-&quot;A&quot;:</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       case
+"A":</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>if (
+<p class=CodeIndented><span style='mso-tab-count:3'>          if (
 mod(abs(Ka2 - Ka), 2) != 0)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:4'>              </span>return
-&quot;&quot;</p>
+<p class=CodeIndented><span style='mso-tab-count:4'>              return
+""</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>endif</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          endif</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>S2=mod(S2+1,2)</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          S2=mod(S2+1,2)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>break</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          break</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>case
-&quot;B&quot;:</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       case
+"B":</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>if (
+<p class=CodeIndented><span style='mso-tab-count:3'>          if (
 mod(abs(Ka2 - Ka), 2) != 1)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:4'>              </span>return
-&quot;&quot;</p>
+<p class=CodeIndented><span style='mso-tab-count:4'>              return
+""</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>endif</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          endif</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>S2=mod(S2,2)</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          S2=mod(S2,2)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>break</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          break</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>case
-&quot;C&quot;:</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       case
+"C":</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>if (
+<p class=CodeIndented><span style='mso-tab-count:3'>          if (
 mod(abs(Ka2 - Ka), 2) != 1)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:4'>              </span>return
-&quot;&quot;</p>
+<p class=CodeIndented><span style='mso-tab-count:4'>              return
+""</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>endif</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          endif</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>S2=mod(S2+1,2)</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          S2=mod(S2+1,2)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>break</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          break</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>default:</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       default:</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>S2 = NaN</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          S2 = NaN</p>
 
-<p class=CodeIndented><span style='mso-tab-count:3'>          </span>break</p>
+<p class=CodeIndented><span style='mso-tab-count:3'>          break</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>endswitch<span
-style='mso-tab-count:1'> </span></p>
+<p class=CodeIndented>   endswitch<span
+style='mso-tab-count:1'> </p>
 
 <p class=CodeIndented><o:p>&nbsp;</o:p></p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>if (Ka2==0
+<p class=CodeIndented>   if (Ka2==0
 &amp;&amp; S2 != 0)</p>
 
-<p class=CodeIndented><span style='mso-tab-count:2'>       </span>return
-&quot;&quot;</p>
+<p class=CodeIndented><span style='mso-tab-count:2'>       return
+""</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>endif</p>
+<p class=CodeIndented>   endif</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span></p>
+<p class=CodeIndented>   </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>Variable Kc = J -
+<p class=CodeIndented>   Variable Kc = J -
 Ka + S</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>Variable Kc2 = J2
+<p class=CodeIndented>   Variable Kc2 = J2
 - Ka2 + S2</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span></p>
+<p class=CodeIndented>   </p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>String res</p>
+<p class=CodeIndented>   String res</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>sprintf res,
-&quot;%3d%3d%3d<span style='mso-spacerun:yes'>  </span>1%3d%3d%3d<span
-style='mso-spacerun:yes'>  </span>0<span style='mso-spacerun:yes'>           
-</span>&quot;, J2, Ka2, Kc2, J, Ka, Kc</p>
+<p class=CodeIndented>   sprintf res,
+"%3d%3d%3d   1%3d%3d%3d<span
+style='mso-spacerun:yes'>  0            
+", J2, Ka2, Kc2, J, Ka, Kc</p>
 
-<p class=CodeIndented><span style='mso-tab-count:1'>   </span>return res</p>
+<p class=CodeIndented>   return res</p>
 
 <p class=CodeIndented>End</p>
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'><o:p>&nbsp;</o:p></span></p>
+<o:p>&nbsp;</o:p></p>
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 above code uses the Series Name wave to assign prolate asymmetric top quantum
-numbers.<span style='mso-spacerun:yes'>  </span>The series name should be a
-list of the form <i>name, </i></span><i><span style='font-family:Symbol;
-mso-bidi-font-family:Symbol'>D</span>J, </i><i><span style='font-family:Symbol;
-mso-bidi-font-family:Symbol'>D</span>K, Ka, SR, s</i> where <i><span
-style='font-family:Symbol;mso-bidi-font-family:Symbol'>D</span>J</i> is “P”,
-”Q”, or “R”, <i><span style='font-family:Symbol;mso-bidi-font-family:Symbol'>D</span>K</i>
-is “P”, ”Q”, or “R”, etc., SR is “A”, ”B”, or “C”, and <i>s</i> = <i>Ka</i> + <i>Kc</i>
-­ <i>J</i>.<span style='mso-spacerun:yes'>  </span>Using the above code as an
+numbers.   The series name should be a
+list of the form _name, __<span style='font-family:Symbol;
+mso-bidi-font-family:Symbol'>DJ, __<span style='font-family:Symbol;
+mso-bidi-font-family:Symbol'>DK, Ka, SR, s_ where _<span
+style='font-family:Symbol;mso-bidi-font-family:Symbol'>DJ_ is “P”,
+”Q”, or “R”, _<span style='font-family:Symbol;mso-bidi-font-family:Symbol'>DK_
+is “P”, ”Q”, or “R”, etc., SR is “A”, ”B”, or “C”, and _s_ = _Ka_ + _Kc_
+­ _J_.   Using the above code as an
 example, it should be fairly easy to create an assignment function for any type
 of molecule.</p>
 
 <p class=TopicBody>Note that the data in this folder is not synchronized with
-the Loomis-Wood data set.<span style='mso-spacerun:yes'>  </span>Editing the
+the Loomis-Wood data set.   Editing the
 data in this folder will not assign , unassign, mask, or unmask lines in the
 data set.</p>
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Troubleshooting<o:p></o:p></span></p>
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Troubleshooting
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>If you
-have problems with the add-in, please try the following.<o:p></o:p></span></p>
+If you
+have problems with the add-in, please try the following.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>1.<span
-style='mso-tab-count:1'>     </span>If one of the add-in routines aborts, Igor
+1.<span
+style='mso-tab-count:1'>     If one of the add-in routines aborts, Igor
 may be left in one of the Loomis-Wood data folders.<span
-style='mso-spacerun:yes'>  </span>The telltale symptom of this problem is
-&quot;missing&quot; data.<span style='mso-spacerun:yes'>  </span>You can check
+style='mso-spacerun:yes'>  The telltale symptom of this problem is
+"missing" data.   You can check
 the current data folder using the Data Browser, or simply change the datafolder
-by typing:<o:p></o:p></span></p>
+by typing:
 
 <p class=CodeIndented>SetDataFolder root:</p>
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>in the
-Command Window.<o:p></o:p></span></p>
+in the
+Command Window.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>2.<span
-style='mso-tab-count:1'>     </span>If something goes wrong with the
+2.<span
+style='mso-tab-count:1'>     If something goes wrong with the
 Loomis-Wood display, simply close the plot, then Create a New Loomis-Wood Plot
-from the Loomis-Wood menu.<span style='mso-spacerun:yes'>  </span>This can be
+from the Loomis-Wood menu.   This can be
 done without losing any assignments, and will correct any problems created by
 bad constants or accidental user modifications of the graph or underling dependancies.<span
-style='mso-spacerun:yes'>  </span>(Often, you can reuse the existing plot
-folder name during this fix without any problems.)<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  (Often, you can reuse the existing plot
+folder name during this fix without any problems.)
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>3.<span
-style='mso-tab-count:1'>     </span>The Loomis-Wood add-in will only display
+3.<span
+style='mso-tab-count:1'>     The Loomis-Wood add-in will only display
 lines within a single monotonic region of the fit polynomial.<span
-style='mso-spacerun:yes'>  </span>(See <u><span style='color:blue'>Working with
-Band Heads</span></u><span style='color:black'>.)<o:p></o:p></span></span></p>
+style='mso-spacerun:yes'>  (See <u><span style='color:blue'>Working with
+Band Heads</u><span style='color:black'>.)
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman";
-color:black'>4.<span style='mso-tab-count:1'>     </span>Most of the menu items
+color:black'>4.     Most of the menu items
 in the LoomisWood menu are only available if the top graph is a Loomis-Wood
-plot.<span style='mso-spacerun:yes'>  </span>If a menu item is disabled, make
-sure you have a Loomis-Wood plot as the top graph.<o:p></o:p></span></p>
+plot.   If a menu item is disabled, make
+sure you have a Loomis-Wood plot as the top graph.
 
 <p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman";
-color:black'>5.<span style='mso-tab-count:1'>     </span>If the Loomis-Wood
+color:black'>5.     If the Loomis-Wood
 plot does not respond to keystrokes, check to make sure the plot is the active
-window.<span style='mso-spacerun:yes'>  </span>You may also find that the plot
-only responds to keystrokes when the mouse cursor is over the plot area.<o:p></o:p></span></p>
+window.   You may also find that the plot
+only responds to keystrokes when the mouse cursor is over the plot area.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Menu/Command
-Reference<o:p></o:p></span></p>
+Reference
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-Sets | Create a New Loomis-Wood Data Set...<span style='mso-tab-count:2'>                               </span>NewLWDataSet()<o:p></o:p></span></p>
+Sets | Create a New Loomis-Wood Data Set...<span style='mso-tab-count:2'>                               NewLWDataSet()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
-command creates a new Loomis-Wood data set.<span style='mso-spacerun:yes'> 
-</span>The user will be asked for a folder name, then for a wave containing
+This
+command creates a new Loomis-Wood data set.  
+The user will be asked for a folder name, then for a wave containing
 line frequencies and optional intensities and widths.<span
-style='mso-spacerun:yes'>  </span>These waves will be used to create a new data
-set folder and a default plot named “Plot0” will be created.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  These waves will be used to create a new data
+set folder and a default plot named “Plot0” will be created.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data Sets
-| Delete a Loomis-Wood Data Set...<span style='mso-tab-count:2'>                                       </span>DeleteLWDataSet(&quot;&quot;)<o:p></o:p></span></p>
+| Delete a Loomis-Wood Data Set...<span style='mso-tab-count:2'>                                       DeleteLWDataSet("")
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command will delete an existing Loomis-Wood data set.<span
-style='mso-spacerun:yes'>  </span>With a null (“”) argument a dialog will ask
-for the name of the folder.<span style='mso-spacerun:yes'>  </span>Otherwise,
+style='mso-spacerun:yes'>  With a null (“”) argument a dialog will ask
+for the name of the folder.   Otherwise,
 the argument should be the path-free name of the folder to delete.<span
-style='mso-spacerun:yes'>  </span>Before calling this command, all plot windows
-should be closed.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  Before calling this command, all plot windows
+should be closed.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-Sets | View Line List...<span style='mso-tab-count:2'>                                                                  </span>ViewLineList()<o:p></o:p></span></p>
+Sets | View Line List...<span style='mso-tab-count:2'>                                                                  ViewLineList()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command will create a table of the waves in the Lines subfolder of the data set
-associated with the top LW plot.<span style='mso-spacerun:yes'>  </span>This
-data should not be manually edited, but if editing is necessary, call the <b>Data
-Sets | Synchronize Series to Lines</b> command when finished.<o:p></o:p></span></p>
+associated with the top LW plot.   This
+data should not be manually edited, but if editing is necessary, call the **Data
+Sets | Synchronize Series to Lines** command when finished.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-Sets | View Series List...<span style='mso-tab-count:1'>                                       </span>(F8)<span
-style='mso-tab-count:1'>                  </span>ViewSeriesList()<o:p></o:p></span></p>
+Sets | View Series List...                                       (F8)<span
+style='mso-tab-count:1'>                  ViewSeriesList()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command will create a table of the waves in the Series subfolder of the data
-set associated with the top LW plot.<span style='mso-spacerun:yes'> 
-</span>This data can be manually edited, but if sorting or reordering is
-neccessary, call the <b>Data Sets | Synchronize Lines to Series</b> command
-when finished.<o:p></o:p></span></p>
+set associated with the top LW plot.  
+This data can be manually edited, but if sorting or reordering is
+neccessary, call the **Data Sets | Synchronize Lines to Series** command
+when finished.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-Sets | Fit All Series<span style='mso-tab-count:1'>                                               </span>(Shift-F9)<span
-style='mso-tab-count:1'>          </span>FitAll()<o:p></o:p></span></p>
+Sets | Fit All Series                                               (Shift-F9)<span
+style='mso-tab-count:1'>          FitAll()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command will fit each series in the Data Set and create a report in a notebook
-named LWresults.<span style='mso-spacerun:yes'>  </span>The Command also
+named LWresults.   The Command also
 creates a two-dimensional wave of the band coefficients in the Series folder
-named BandCoeffTable.<o:p></o:p></span></p>
+named BandCoeffTable.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-Sets | Extract Assignments...<span style='mso-tab-count:1'>                                </span>(F9)<span
-style='mso-tab-count:1'>                  </span>ExtractAssignments(&quot;&quot;)<o:p></o:p></span></p>
+Sets | Extract Assignments...                                (F9)<span
+style='mso-tab-count:1'>                  ExtractAssignments("")
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command will create a table containing a listing of the assigned lines in the
-data set.<span style='mso-spacerun:yes'>  </span>With a null (“”) argument, the
+data set.   With a null (“”) argument, the
 user will be asked for an optional assignment function.<span
-style='mso-spacerun:yes'>  </span>This function can be used to quickly convert
+style='mso-spacerun:yes'>  This function can be used to quickly convert
 the add-ins listing to a form suitable for a separate fitting program.<span
-style='mso-spacerun:yes'>  </span>See “The Assignments folder” above.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  See “The Assignments folder” above.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Please
+Please
 note that the data in the resulting table is not synchronized with the master
-line list.<span style='mso-spacerun:yes'>  </span>.<span
-style='mso-spacerun:yes'>  </span>Editing the data in this table will not
-assign , unassign, mask, or unmask lines in the data set.<o:p></o:p></span></p>
+line list.   .<span
+style='mso-spacerun:yes'>  Editing the data in this table will not
+assign , unassign, mask, or unmask lines in the data set.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-Sets | Update Line List...<span style='mso-tab-count:2'>                                                              </span>UpdateLinesFolder(NaN)<o:p></o:p></span></p>
+Sets | Update Line List...<span style='mso-tab-count:2'>                                                              UpdateLinesFolder(NaN)
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command is designed to be run when your line-listing as been modified outside
-of the add-in.<span style='mso-spacerun:yes'>  </span>For example, if you
+of the add-in.   For example, if you
 re-measure lines or add lines to the line listing, you should call this
-function.<span style='mso-spacerun:yes'>  </span>You can also call this
+function.   You can also call this
 function to add or remove widths and/or intensities from the data-folder.<span
-style='mso-spacerun:yes'>  </span>(Backup your data first, as assignments can
-be lost.)<span style='mso-spacerun:yes'>  </span>With NaN as an argument, the
-user will be asked for a tolerance.<span style='mso-spacerun:yes'>  </span>If
+style='mso-spacerun:yes'>  (Backup your data first, as assignments can
+be lost.)   With NaN as an argument, the
+user will be asked for a tolerance.   If
 lines have only been added ore removed, then tolerance can be 0.<span
-style='mso-spacerun:yes'>  </span>If the line centers have changed however,
-tolerance should be larger than zero.<span style='mso-spacerun:yes'>  </span>If
+style='mso-spacerun:yes'>  If the line centers have changed however,
+tolerance should be larger than zero.   If
 a line in the new line listing is within +/- tolerance of the old listing, then
 the two lines are considered the same, and the new line will inherit the
-assignments of the old line.<span style='mso-spacerun:yes'>  </span>If there
+assignments of the old line.   If there
 are multiple new lines within +/- tolerance of the old line, the closest new
 line will inherit the assignments of the old line.<span
-style='mso-spacerun:yes'>  </span>If no line in the new listing is within +/-
+style='mso-spacerun:yes'>  If no line in the new listing is within +/-
 tolerance of an assigned line in the old listing, then a warning will be
-printed to the history window.<o:p></o:p></span></p>
+printed to the history window.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
+The
 first thing this command does is duplicate the Lines folder as LinesBak.<span
-style='mso-spacerun:yes'>  </span>Thus, if you have problems, you can copy the
-data from the LinesBak subfolder back to the Lines subfolder.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  Thus, if you have problems, you can copy the
+data from the LinesBak subfolder back to the Lines subfolder.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-Sets | Synchronize Series to Lines<span style='mso-tab-count:2'>                                               </span>SynchronizeLines2Series()<o:p></o:p></span></p>
+Sets | Synchronize Series to Lines<span style='mso-tab-count:2'>                                               SynchronizeLines2Series()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command sorts the waves in the Lines subfolder by Lines:Frequency, then
 recreates the Series:Data wave from the Lines:Assignments wave.<span
-style='mso-spacerun:yes'>  </span>This is necessary when the waves in the Lines
-folder are manually edited.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  This is necessary when the waves in the Lines
+folder are manually edited.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-Sets | Synchronize Lines to Series<span style='mso-tab-count:2'>                                               </span>SynchronizeSeries2Lines()<o:p></o:p></span></p>
+Sets | Synchronize Lines to Series<span style='mso-tab-count:2'>                                               SynchronizeSeries2Lines()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command recreates the Lines:Assignments wave from the Series:Data wave.<span
-style='mso-spacerun:yes'>  </span>This is necessary when the waves in the Series
-folder are manually sorted, redimensioned or otherwise reordered.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  This is necessary when the waves in the Series
+folder are manually sorted, redimensioned or otherwise reordered.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-Sets | Edit Colors<span style='mso-tab-count:2'>                                                                         </span>EditColors()<o:p></o:p></span></p>
+Sets | Edit Colors<span style='mso-tab-count:2'>                                                                         EditColors()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command creates a table containing the Colors wave.<span
-style='mso-spacerun:yes'>  </span>This table can be manually edited as needed.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  This table can be manually edited as needed.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'><o:p>&nbsp;</o:p></span></p>
-
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Plots |
-Create a New Loomis-Wood Plot...<span style='mso-tab-count:2'>                                            </span>NewLWPlot(&quot;&quot;,&quot;&quot;)<o:p></o:p></span></p>
-
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
-command creates another Loomis-Wood plot.<span style='mso-spacerun:yes'> 
-</span>With null arguments, the user will be asked for an existing data set and
-a name for the new plot.<o:p></o:p></span></p>
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'><o:p>&nbsp;</o:p></p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Plots |
-Change M-axis scaling...<span style='mso-tab-count:1'>                                   </span>(F11)<span
-style='mso-tab-count:1'>                 </span>ChangeRange(0,0)<o:p></o:p></span></p>
+Create a New Loomis-Wood Plot...<span style='mso-tab-count:2'>                                            NewLWPlot("","")
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
+command creates another Loomis-Wood plot.  
+With null arguments, the user will be asked for an existing data set and
+a name for the new plot.
+
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Plots |
+Change M-axis scaling...                                   (F11)<span
+style='mso-tab-count:1'>                 ChangeRange(0,0)
+
+This
 command can be used to change the y-axis scaling of a Loomis-Wood plot.<span
-style='mso-spacerun:yes'>  </span>With 0,0 as the arguments, the user will be
-asked for the new minimum and maximum values for <i>m</i>.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  With 0,0 as the arguments, the user will be
+asked for the new minimum and maximum values for _m_.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Plots |
-Edit Band Constants...<span style='mso-tab-count:1'>                                      </span>(F12)<span
-style='mso-tab-count:1'>                 </span>EditBandConstants()<o:p></o:p></span></p>
+Edit Band Constants...                                      (F12)<span
+style='mso-tab-count:1'>                 EditBandConstants()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command allows the user to manually edit the constants used to draw the lop
-Loomis-Wood plot.<span style='mso-spacerun:yes'>  </span>This is necessary in
+Loomis-Wood plot.   This is necessary in
 the beginning of an assignment to get the assignment started.<span
-style='mso-spacerun:yes'>  </span>After the assignment is started, one usually
-adjusts the constants via <b>Series | Fit Current Series</b>.<span
-style='mso-spacerun:yes'>  </span>The change can be undone with <b>Series |
-Undo Last Fit</b>.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  After the assignment is started, one usually
+adjusts the constants via **Series | Fit Current Series**.<span
+style='mso-spacerun:yes'>  The change can be undone with **Series |
+Undo Last Fit**.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Plots |
-Change Region...<span style='mso-tab-count:1'>                                              </span>(Shift-F12)<span
-style='mso-tab-count:1'>        </span>ChangeRegion()<o:p></o:p></span></p>
+Change Region...                                              (Shift-F12)<span
+style='mso-tab-count:1'>        ChangeRegion()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command allows the user to select which monotonic region the plot
-displays.<span style='mso-spacerun:yes'>  </span>This is necessary when working
-with series that involve band heads.<span style='mso-spacerun:yes'>  </span>See
-<u><span style='color:blue'>Working with Band Heads</span></u><span
-style='color:black'> for more details.<o:p></o:p></span></span></p>
+displays.   This is necessary when working
+with series that involve band heads.   See
+<u><span style='color:blue'>Working with Band Heads</u><span
+style='color:black'> for more details.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'><o:p>&nbsp;</o:p></span></p>
-
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
-Start a New Series...<span style='mso-tab-count:1'>                                        </span>(F2)<span
-style='mso-tab-count:1'>                  </span>AddSeries()<o:p></o:p></span></p>
-
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Starts
-a new series.<span style='mso-spacerun:yes'>  </span>The user will be asked for
-a name and color for the new series.<o:p></o:p></span></p>
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'><o:p>&nbsp;</o:p></p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
-Select a Series…<span style='mso-tab-count:1'>                                             </span>(F3)<span
-style='mso-tab-count:1'>                  </span>SelectSeries()<o:p></o:p></span></p>
+Start a New Series...                                        (F2)<span
+style='mso-tab-count:1'>                  AddSeries()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Changes
-the current series.<o:p></o:p></span></p>
-
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
-Delete a Series…<span style='mso-tab-count:1'>                                             </span>(F4)<span
-style='mso-tab-count:1'>                  </span>DeleteSeries()<o:p></o:p></span></p>
-
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Deletes
-a series.<o:p></o:p></span></p>
+Starts
+a new series.   The user will be asked for
+a name and color for the new series.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
-Fit Current Series<span style='mso-tab-count:1'>                                            </span>(F5)<span
-style='mso-tab-count:1'>                  </span>Print
-FitSeries(GetCurrentSeriesNumber())<o:p></o:p></span></p>
+Select a Series…                                             (F3)<span
+style='mso-tab-count:1'>                  SelectSeries()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Fits
-the current series.<span style='mso-spacerun:yes'>  </span>Can be undone with <b>Series
-| Undo Last Fit</b>.<o:p></o:p></span></p>
+Changes
+the current series.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
-Undo Last Fit<span style='mso-tab-count:1'>                                                   </span>(Shift-F5)<span
-style='mso-tab-count:1'>          </span>UndoFit()<o:p></o:p></span></p>
+Delete a Series…                                             (F4)<span
+style='mso-tab-count:1'>                  DeleteSeries()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Reverts
+Deletes
+a series.
+
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
+Fit Current Series                                            (F5)<span
+style='mso-tab-count:1'>                  Print
+FitSeries(GetCurrentSeriesNumber())
+
+Fits
+the current series.   Can be undone with **Series
+| Undo Last Fit**.
+
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
+Undo Last Fit                                                   (Shift-F5)<span
+style='mso-tab-count:1'>          UndoFit()
+
+Reverts
 the constants used in the topmost Loomis-Wood plot to their<span
-style='mso-spacerun:yes'>  </span>previous values.<span
-style='mso-spacerun:yes'>  </span>(The Undo level is only one.)<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  previous values.<span
+style='mso-spacerun:yes'>  (The Undo level is only one.)
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
-M-Shift Current Series<span style='mso-tab-count:1'>                                     </span>(F6)<span
-style='mso-tab-count:1'>                  </span>ShiftSeries(GetCurrentSeriesNumber(),0,1)<o:p></o:p></span></p>
+M-Shift Current Series                                     (F6)<span
+style='mso-tab-count:1'>                  ShiftSeries(GetCurrentSeriesNumber(),0,1)
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
-command adjusts the assignment of <i>m</i> for the current series and adjusts
-the current constants to reflect this change.<o:p></o:p></span></p>
+This
+command adjusts the assignment of _m_ for the current series and adjusts
+the current constants to reflect this change.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
-View Current Series…<span style='mso-tab-count:1'>                                     </span>(F7)<span
-style='mso-tab-count:1'>                  </span>ViewSeries(GetCurrentSeriesNumber())<o:p></o:p></span></p>
+View Current Series…                                     (F7)<span
+style='mso-tab-count:1'>                  ViewSeries(GetCurrentSeriesNumber())
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 command creates a table containing the current series.<span
-style='mso-spacerun:yes'>  </span>This table is not updated when new
-assignments are made, but is updated upon a fit.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  This table is not updated when new
+assignments are made, but is updated upon a fit.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Please
+Please
 note that the data in the resulting table is not synchronized with the master
-line list.<span style='mso-spacerun:yes'>  </span>.<span
-style='mso-spacerun:yes'>  </span>Editing the data in this table will not
-assign , unassign, mask, or unmask lines in the data set.<o:p></o:p></span></p>
+line list.   .<span
+style='mso-spacerun:yes'>  Editing the data in this table will not
+assign , unassign, mask, or unmask lines in the data set.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series |
-View Series List...<span style='mso-tab-count:1'>                                           </span>(F8)<span
-style='mso-tab-count:1'>                  </span>ViewSeriesList()<o:p></o:p></span></p>
+View Series List...                                           (F8)<span
+style='mso-tab-count:1'>                  ViewSeriesList()
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Same as
-<b>Data Sets | View Series List...</b>.<o:p></o:p></span></p>
+Same as
+**Data Sets | View Series List...**.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'><o:p>&nbsp;</o:p></span></p>
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'><o:p>&nbsp;</o:p></p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Keyboard
-Reference<o:p></o:p></span></p>
+Reference
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F2<span
-style='mso-tab-count:1'>                                                                                </span>Start
-a New Series...<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                Start
+a New Series...
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F3<span
-style='mso-tab-count:1'>                                                                                </span>Select
-a Series…<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                Select
+a Series…
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F4<span
-style='mso-tab-count:1'>                                                                                </span>Delete
-a Series…<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                Delete
+a Series…
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F5<span
-style='mso-tab-count:1'>                                                                                </span>Fit
-Current Series<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                Fit
+Current Series
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Shift-F5<span
-style='mso-tab-count:1'>                                                                        </span>Undo
-Last Fit<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                        Undo
+Last Fit
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F6<span
-style='mso-tab-count:1'>                                                                                </span>M-Shift
-Current Series<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                M-Shift
+Current Series
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F7<span
-style='mso-tab-count:1'>                                                                                </span>View
-Current Series…<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                View
+Current Series…
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F8<span
-style='mso-tab-count:1'>                                                                                </span>View
-Series List...<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                View
+Series List...
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F9<span
-style='mso-tab-count:1'>                                                                                </span>Extract
-Assignments...<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                Extract
+Assignments...
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F11<span
-style='mso-tab-count:1'>                                                                               </span>Change
-M-axis Scaling...<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                               Change
+M-axis Scaling...
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>F12<span
-style='mso-tab-count:1'>                                                                               </span>Edit
-Band Constants...<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                               Edit
+Band Constants...
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-actions corresponding to the function keys are described above.<o:p></o:p></span></p>
+The
+actions corresponding to the function keys are described above.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Enter<span
-style='mso-tab-count:1'>                                                                            </span>Assign
-Line<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                            Assign
+Line
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Enter
-assigns the current line to the current series.<span style='mso-spacerun:yes'> 
-</span>There is no menu command corresponding to this action.<o:p></o:p></span></p>
+Enter
+assigns the current line to the current series.  
+There is no menu command corresponding to this action.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Delete (Ctrl-Backspace)<span
-style='mso-tab-count:1'>                                                 </span>Unassign
-Line (From Current Series)<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                 Unassign
+Line (From Current Series)
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>Delete
+Delete
 unassigns the current line from the current series.<span
-style='mso-spacerun:yes'>  </span>There is no menu command corresponding to
-this action.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  There is no menu command corresponding to
+this action.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Backspace<span
-style='mso-tab-count:1'>                                                                    </span>Reserved<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                    Reserved
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Home<span
-style='mso-tab-count:1'>                                                                           </span>Reserved<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                           Reserved
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>End<span
-style='mso-tab-count:1'>                                                                              </span>Reserved<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                              Reserved
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Up<span
-style='mso-tab-count:1'>                                                                                </span>Move
-Cursor Up<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                Move
+Cursor Up
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Down<span
-style='mso-tab-count:1'>                                                                           </span>Move
-Cursor Down<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                           Move
+Cursor Down
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Left<span
-style='mso-tab-count:1'>                                                                              </span>Move
-Cursor Left<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                              Move
+Cursor Left
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Right<span
-style='mso-tab-count:1'>                                                                            </span>Move
-Cursor Right<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                            Move
+Cursor Right
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-cursor can also be moved by single-clicking a line with the mouse.<o:p></o:p></span></p>
+The
+cursor can also be moved by single-clicking a line with the mouse.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>PageUp/PageDn<span
-style='mso-tab-count:1'>                                                           </span>Scroll
-Up/Down<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                           Scroll
+Up/Down
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
-graph can also be scrolled using the <b>Change M-axis Scaling...</b> (F7)
-command.<o:p></o:p></span></p>
+The
+graph can also be scrolled using the **Change M-axis Scaling...** (F7)
+command.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>K<span
-style='mso-tab-count:1'>                                                                                  </span>Toggle
-Loomis-Wood Fit Flag<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                  Toggle
+Loomis-Wood Fit Flag
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>U<span
-style='mso-tab-count:1'>                                                                                  </span>Toggle
-Upper State Fit Flag<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                  Toggle
+Upper State Fit Flag
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>L<span
-style='mso-tab-count:1'>                                                                                  </span>Toggle
-Lower State Fit Flag<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                                                                  Toggle
+Lower State Fit Flag
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
+The
 Loomis-Wood fit Flag determines whether the add-in uses a line in a fit or
-not.<span style='mso-spacerun:yes'>  </span>The other two fit flags are
-provided for external use.<span style='mso-spacerun:yes'>  </span>There are no
+not.   The other two fit flags are
+provided for external use.   There are no
 menu commands corresponding to K, U, or L but the flags can also be toggled
-with the listbox in the control bar of a Loomis-Wood plot.<o:p></o:p></span></p>
+with the listbox in the control bar of a Loomis-Wood plot.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Loomis-Wood
-Toolbar<o:p></o:p></span></p>
+Toolbar
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'><!--[if gte vml 1]><v:shapetype
  id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t"
@@ -1302,91 +1240,91 @@ Toolbar<o:p></o:p></span></p>
  height:39pt'>
  <v:imagedata src="image001.png" o:title=""/>
 </v:shape><![endif]--><![if !vml]><img width=623 height=52
-src="image002.jpg" v:shapes="_x0000_i1025"><![endif]><o:p></o:p></span></p>
+src="image002.jpg" v:shapes="_x0000_i1025"><![endif]>
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>P<span
-style='mso-tab-count:1'>                                     </span>The point
-number of the selected line.<span style='mso-spacerun:yes'> 
-</span>(Non-editable)<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                     The point
+number of the selected line.  
+(Non-editable)
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Nu<span
-style='mso-tab-count:1'>                                   </span>The frequency
-of the selected line.<span style='mso-spacerun:yes'>  </span>(Non-editable)<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                   The frequency
+of the selected line.   (Non-editable)
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>dNu<span
-style='mso-tab-count:1'>                                 </span>The residual of
-the selected line. (X-axis of plot)<span style='mso-spacerun:yes'> 
-</span>(Non-editable)<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                 The residual of
+the selected line. (X-axis of plot)  
+(Non-editable)
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>W<span
-style='mso-tab-count:1'>                                    </span>The width of
-the selected line.<span style='mso-spacerun:yes'>  </span>(Non-editable)<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                    The width of
+the selected line.   (Non-editable)
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>I<span
-style='mso-tab-count:1'>                                      </span>The
-intensity of the selected line.<span style='mso-spacerun:yes'> 
-</span>(Non-editable)<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                      The
+intensity of the selected line.  
+(Non-editable)
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>M<span
-style='mso-tab-count:1'>                                    </span>The <i>m</i>
-selected line.<span style='mso-spacerun:yes'>  </span>(Y-axis of plot)<span
-style='mso-spacerun:yes'>  </span>(Non-editable)<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                    The _m_
+selected line.   (Y-axis of plot)<span
+style='mso-spacerun:yes'>  (Non-editable)
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>dM<span
-style='mso-tab-count:1'>                                  </span>The relative
-residual of the selected line.<span style='mso-spacerun:yes'>  </span>(Non-editable)<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                  The relative
+residual of the selected line.   (Non-editable)
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Current
-Series<span style='mso-tab-count:1'>                  </span>The current series
-being assigned.<span style='mso-spacerun:yes'>  </span>Changing the series here
-is equivalent to <b>Series | Select a Series…<o:p></o:p></b></span></p>
+Series                  The current series
+being assigned.   Changing the series here
+is equivalent to **Series | Select a Series…<o:p></o:p>**</p>
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Order<span
-style='mso-tab-count:1'>                               </span>The order to
-which the current series will be fit.<span style='mso-spacerun:yes'> 
-</span>Editing this value is equivalent to modifying Order on the <b>Data Sets
-| View Series List...</b> table.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                               The order to
+which the current series will be fit.  
+Editing this value is equivalent to modifying Order on the **Data Sets
+| View Series List...** table.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Zoom<span
-style='mso-tab-count:1'>                              </span>The magnification
-on the triangle heights in the plot.<span style='mso-spacerun:yes'> 
-</span>Increase this value to focus on weaker series.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                              The magnification
+on the triangle heights in the plot.  
+Increase this value to focus on weaker series.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>Assignments
-List Box<span style='mso-tab-count:1'>       </span>The assignments of the
+List Box       The assignments of the
 current line are listed in the list box on the right hand side of the toolbar.<span
-style='mso-spacerun:yes'>  </span>This is where you can add a note to an
+style='mso-spacerun:yes'>  This is where you can add a note to an
 assignment, as well as toggle the various flags associated with the assignment
-(akin to <b>K</b>, <b>U</b>, and <b>L</b> on the keyboard )<o:p></o:p></span></p>
+(akin to **K**, **U**, and **L** on the keyboard )
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Function
-List<o:p></o:p></span></p>
+List
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
+The
 functions below are listed in the order they appear in the source code.<span
-style='mso-spacerun:yes'>  </span>In addition, three slashes “///” are used to
+style='mso-spacerun:yes'>  In addition, three slashes “///” are used to
 create comments corresponding to the headings below, allowing for quick
-searching.<span style='mso-spacerun:yes'>  </span>Only functions used by the
+searching.   Only functions used by the
 menus or various dependency formulas are non-static.<span
-style='mso-spacerun:yes'>  </span>However, the procedure file defines LWA as a
+style='mso-spacerun:yes'>  However, the procedure file defines LWA as a
 module name so static procedures are available using the module syntax.<span
-style='mso-spacerun:yes'>  </span>For example:<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  For example:
 
 <p class=CodeIndented>LWA#VMoveCursor(-1)</p>
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>This
+This
 has been done to minimize the risk of namespace conflicts and to prevent the
-accidental use of some functions.<span style='mso-spacerun:yes'>  </span>For
+accidental use of some functions.   For
 example the above function returns an error message if the tow window is not a
-Loomis-Wood plot.<o:p></o:p></span></p>
+Loomis-Wood plot.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>A
+A
 description of most of the non-static functions can be found above.<span
-style='mso-spacerun:yes'>  </span>The static functions are described (as
-needed) in the source code.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  The static functions are described (as
+needed) in the source code.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Menu
-support functions:<o:p></o:p></span></p>
+support functions:
 
 <p class=CodeIndented>static function/S OnLWmenuBuild()</p>
 
@@ -1395,7 +1333,7 @@ support functions:<o:p></o:p></span></p>
 <p class=CodeIndented>static function About()</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>General
-utility functions:<o:p></o:p></span></p>
+utility functions:
 
 <p class=CodeIndented>static function BinarySearch2(w, y)</p>
 
@@ -1420,7 +1358,7 @@ utility functions:<o:p></o:p></span></p>
 <p class=CodeIndented>static function CompareFunctions(f1, f2)</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Misc.
-Loomis-Wood functions:<o:p></o:p></span></p>
+Loomis-Wood functions:
 
 <p class=CodeIndented>static function isTopWinLWPlot(theWinType)</p>
 
@@ -1434,7 +1372,7 @@ PlotFolder)</p>
 <p class=CodeIndented>static function ValidateSourceFolder (DataSet)</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Main
-Loomis-Wood interface functions:<o:p></o:p></span></p>
+Loomis-Wood interface functions:
 
 <p class=CodeIndented>function NewLWDataSet()</p>
 
@@ -1464,7 +1402,7 @@ GetNumLines(Line_Frequencies,Line_Intensities,Line_Widths)</p>
 <p class=CodeIndented>function NewLWPlot(DataSet, PlotFolder)</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Data
-dependency functions:<o:p></o:p></span></p>
+dependency functions:
 
 <p class=CodeIndented>function DoBandCoeffUpdate(BandCoeff)</p>
 
@@ -1474,7 +1412,7 @@ dependency functions:<o:p></o:p></span></p>
 Series_Shape, StartM, EndM, Zoom)</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Loomis-Wood
-plot hook functions:<o:p></o:p></span></p>
+plot hook functions:
 
 <p class=CodeIndented>function LWHookFunction(s)</p>
 
@@ -1487,7 +1425,7 @@ CurrentSeriesPopupMenuControl(ctrlName,popNum,popStr) : PopupMenuControl</p>
 <p class=CodeIndented>function ListBoxProc(LB_Struct) : ListBoxControl</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Loomis-Wood
-plot event handlers:<o:p></o:p></span></p>
+plot event handlers:
 
 <p class=CodeIndented>static function HitTest(s)</p>
 
@@ -1513,54 +1451,54 @@ seriesNames, tw, sw)</p>
 <p class=CodeIndented>static function HMoveCursor(Amount)</p>
 
 <p class=CodeIndented>function ChangeRange(theMin, theMax)<span
-style='mso-tab-count:1'>  </span>//F11</p>
+style='mso-tab-count:1'>  //F11</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Series-related
-functions:<o:p></o:p></span></p>
+functions:
 
-<p class=CodeIndented>function AddSeries()<span style='mso-tab-count:1'> </span>//
+<p class=CodeIndented>function AddSeries() //
 F2</p>
 
-<p class=CodeIndented>function SelectSeries()<span style='mso-tab-count:1'> </span>//
+<p class=CodeIndented>function SelectSeries() //
 F3</p>
 
 <p class=CodeIndented>static function ChangeCurrentSeries(theSeries)</p>
 
-<p class=CodeIndented>function DeleteSeries()<span style='mso-tab-count:1'> </span>//
+<p class=CodeIndented>function DeleteSeries() //
 F4</p>
 
 <p class=CodeIndented>function GetCurrentSeriesNumber()</p>
 
 <p class=CodeIndented>function/S FitSeries(theSeries)<span style='mso-tab-count:
-1'>   </span>// F5</p>
+1'>   // F5</p>
 
 <p class=CodeIndented>function/S GetFitRes(s)</p>
 
 <p class=CodeIndented>function FitAll()</p>
 
-<p class=CodeIndented>function/S UndoFit()<span style='mso-tab-count:1'> </span>//
+<p class=CodeIndented>function/S UndoFit() //
 Shift-F5</p>
 
 <p class=CodeIndented>static function FetchSeries(theSeries)</p>
 
 <p class=CodeIndented>function ShiftSeries(theSeries, theShift,
-autoFixConstants)<span style='mso-tab-count:1'>   </span>// F6</p>
+autoFixConstants)   // F6</p>
 
 <p class=CodeIndented>static function ShiftConstants(theShift)</p>
 
 <p class=CodeIndented>function ViewSeries(theSeries)<span style='mso-tab-count:
-1'> </span>// F7</p>
+1'> // F7</p>
 
-<p class=CodeIndented>function ViewSeriesList()<span style='mso-tab-count:1'>  </span>//
+<p class=CodeIndented>function ViewSeriesList()  //
 F8</p>
 
 <p class=CodeIndented>function EditBandConstants()<span style='mso-tab-count:
-2'>      </span>//F12</p>
+2'>      //F12</p>
 
 <p class=CodeIndented>static function ChangeRegions()</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Assignment-related
-functions:<o:p></o:p></span></p>
+functions:
 
 <p class=CodeIndented>structure AssignmentStruct</p>
 
@@ -1574,9 +1512,9 @@ USmask, LSmask, Notes)</p>
 <p class=CodeIndented>static function UnAssignLine(theP, theSeries)</p>
 
 <p class=CodeIndented>function ExtractAssignments(functionName)<span
-style='mso-tab-count:1'>    </span>// F9</p>
+style='mso-tab-count:1'>    // F9</p>
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Structures:<o:p></o:p></span></p>
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Structures:
 
 <p class=CodeIndented>structure SeriesStruct</p>
 
@@ -1596,7 +1534,7 @@ style='mso-tab-count:1'>    </span>// F9</p>
 <p class=CodeIndented>static function GetSeriesFitStruct(DataSet, s, [flag])</p>
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>New
-stuff:<o:p></o:p></span></p>
+stuff:
 
 <p class=CodeIndented>function SynchronizeSeries2Lines()</p>
 
@@ -1604,37 +1542,36 @@ stuff:<o:p></o:p></span></p>
 
 <p class=CodeIndented>function UpdateLinesFolder(FreqTol)</p>
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Structures<o:p></o:p></span></p>
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Structures
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
+The
 data contained in the Lines, Series, Assignments, and SeriesFit subfolders is
-accessible through structures.<span style='mso-spacerun:yes'>  </span>Use the
+accessible through structures.   Use the
 GetLinesStruct(), GetSeriesStruct(), GetAssignmentListStruct(), and
 GetSeriesFitStruct() functions to create a structure referencing these
-folders.<span style='mso-spacerun:yes'>  </span>This greatly simplifies writing
-functions to access this data, and simplifies the code of the add-in as well.<o:p></o:p></span></p>
+folders.   This greatly simplifies writing
+functions to access this data, and simplifies the code of the add-in as well.
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>The
+The
 add-in does not implement structures for the data in a plot subfolder.<span
-style='mso-spacerun:yes'>  </span>The reason for this is that many of the
+style='mso-spacerun:yes'>  The reason for this is that many of the
 functions that use this data need fast response to prevent the add-in from
-becoming sluggish.<span style='mso-spacerun:yes'>  </span>Since dereferencing a
+becoming sluggish.   Since dereferencing a
 global data object involves a significant overhead, it is best to only
-dereference (using NVAR, SVAR, and WAVE). the objects needed.<o:p></o:p></span></p>
+dereference (using NVAR, SVAR, and WAVE). the objects needed.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Customization<o:p></o:p></span></p>
+## Customization
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>There are
-several function of the Add-In that the user may want to customize.<span
-style='mso-spacerun:yes'>  </span>The most important is the Extract Assignments
-feature, which has already been discussed.<span style='mso-spacerun:yes'> 
-</span>(See <u><span style='color:blue'>The Assignments Folder:</span></u><span
-style='color:black'>.)<span style='mso-spacerun:yes'>  </span>There are several
-other function this user may want to customize.<span style='mso-spacerun:yes'> 
-</span>Most of these can be changed using </span><u><span style='color:blue'>Function
-Overrides</span></u><span style='color:black'>, although you can edit the main
-procedure file if you want.<span style='mso-spacerun:yes'>  </span>Functions
-the user may want to customize are:<o:p></o:p></span></span></p>
+There are several function of the Add-In that the user may want to customize.<span
+style='mso-spacerun:yes'>  The most important is the Extract Assignments
+feature, which has already been discussed.  
+(See <u><span style='color:blue'>The Assignments Folder:</u><span
+style='color:black'>.)   There are several
+other function this user may want to customize.  
+Most of these can be changed using <u><span style='color:blue'>Function
+Overrides</u><span style='color:black'>, although you can edit the main
+procedure file if you want.   Functions
+the user may want to customize are:
 
 <p class=CodeIndented>static function/S StandardBandLabels(order)</p>
 
@@ -1642,232 +1579,232 @@ the user may want to customize are:<o:p></o:p></span></span></p>
 
 <p class=TopicBody style='margin-left:.5in'><span style='mso-bidi-font-family:
 "Times New Roman"'>These two functions create the Band2Poly, Poly2Band and
-BandCoeffLabels waves.<span style='mso-spacerun:yes'>  </span>If one overrides
+BandCoeffLabels waves.   If one overrides
 these functions, you can alter the fitting constants for all new data sets in
-an entire experiment.<span style='mso-spacerun:yes'>  </span>(You can also edit
-these waves manually on a per-data-set basis.)<span style='mso-spacerun:yes'> 
-</span>For example, you may prefer to fit series in terms of <i>B</i>’ and <i>B</i>”
-instead of <i>B</i>” and </span><span style='font-family:Symbol;mso-bidi-font-family:
-Symbol'>D</span><i>B</i>.<span style='mso-spacerun:yes'>  </span>Another
+an entire experiment.   (You can also edit
+these waves manually on a per-data-set basis.)  
+For example, you may prefer to fit series in terms of _B_’ and _B_”
+instead of _B_” and <span style='font-family:Symbol;mso-bidi-font-family:
+Symbol'>D_B_.   Another
 example would be changing the fitting for <span style='font-family:Symbol;
-mso-bidi-font-family:Symbol'>D</span><i>J</i> = 2 transitions.<span
-style='mso-spacerun:yes'>  </span>If you want to change the fitting to a
+mso-bidi-font-family:Symbol'>D_J_ = 2 transitions.<span
+style='mso-spacerun:yes'>  If you want to change the fitting to a
 non-polynomial model, a lot more work is involved.<span
-style='mso-spacerun:yes'>  </span>However it should be possible by editing any
+style='mso-spacerun:yes'>  However it should be possible by editing any
 function that uses the PolyCoeff wave.</p>
 
 <p class=CodeIndented>function/S GetFitRes(s)</p>
 
 <p class=TopicBody style='margin-left:.5in'><span style='mso-bidi-font-family:
 "Times New Roman"'>Overriding this function allows the user to customize the
-output the fitting routine prints after every fit.<o:p></o:p></span></p>
+output the fitting routine prints after every fit.
 
-<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Globalization<o:p></o:p></span></p>
+<p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Globalization
 
-<p class=TopicBody><span style='mso-bidi-font-family:"Times New Roman"'>All
+All
 text used in dialogs is contained in strconstants at the top of the procedure
-file.<span style='mso-spacerun:yes'>  </span>If someone needs to translate the
+file.   If someone needs to translate the
 text, all that needs to be edited are these constants, and the menu that
-immediately follows these constants.<o:p></o:p></span></p>
+immediately follows these constants.
 
 <p class=Subtopic><span style='mso-bidi-font-family:"Times New Roman"'>Revision
-Notes<o:p></o:p></span></p>
+Notes
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>1.00<span
-style='mso-tab-count:1'>                                 </span>Loomis-Wood
-Add-In first released.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                 Loomis-Wood
+Add-In first released.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>2.00<span
-style='mso-tab-count:1'>                                 </span>LWA is no
+style='mso-tab-count:1'>                                 LWA is no
 longer dependant on SetWindowExt XOP, but requires Igor 5.02.<span
-style='mso-spacerun:yes'>  </span>LWA currently does not respond to wheel or
+style='mso-spacerun:yes'>  LWA currently does not respond to wheel or
 double-click mouse events, because of this change.<span
-style='mso-spacerun:yes'>  </span>However, it should be Mac compatible.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  However, it should be Mac compatible.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>2.01<span
-style='mso-tab-count:1'>                                 </span>Colors are now
-based upon a RGB color wave named M_Colors.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                 Colors are now
+based upon a RGB color wave named M_Colors.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>The
-control bar of a Loomis-Wood plot is now a sub-window.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       The
+control bar of a Loomis-Wood plot is now a sub-window.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>A zoom
-feature was added.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       A zoom
+feature was added.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Assignments
-are now tracked with text waves.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Assignments
+are now tracked with text waves.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>More
-error handling was added to FitSeries.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       More
+error handling was added to FitSeries.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-Undo last fit.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+Undo last fit.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>All Make
+style='mso-tab-count:1'>                                       All Make
 commands specify precision explicitly, preventing accidental use of single
-precision.<o:p></o:p></span></p>
+precision.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>2.05<span
-style='mso-tab-count:1'>                                 </span>Reorganized
-data folder structures:<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                 Reorganized
+data folder structures:
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Waves
+style='mso-tab-count:1'>                                       Waves
 that previously began with “Peak_” are now in the Lines subfolder.<span
-style='mso-spacerun:yes'>  </span>Waves that previously began with “Series_”
-are in the Series subfolder.<span style='mso-spacerun:yes'>  </span>All plot
-folders are now within a Plots subfolder instead of in the base LW data folder.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  Waves that previously began with “Series_”
+are in the Series subfolder.   All plot
+folders are now within a Plots subfolder instead of in the base LW data folder.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
+style='mso-tab-count:1'>                                       Added
 structures and functions to create structures so that coding with the new
-folder structure is more transparent.<o:p></o:p></span></p>
+folder structure is more transparent.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Reorganized
-Loomis-Wood menu.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Reorganized
+Loomis-Wood menu.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Converted
-control bar of Loomis-Wood graphs to a subwindow.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Converted
+control bar of Loomis-Wood graphs to a subwindow.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>2.06 <span
-style='mso-tab-count:1'>                                </span>M_Colors renamed
-to just Colors and ColorNames wave removed.<span style='mso-spacerun:yes'> 
-</span>The color names are now labels in the Colors wave.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                M_Colors renamed
+to just Colors and ColorNames wave removed.  
+The color names are now labels in the Colors wave.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-line breaks to strings used in dialogs.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+line breaks to strings used in dialogs.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
+style='mso-tab-count:1'>                                       Added
 “Update Line List”, “Synchronize Series to Lines”, and “Synchronize Lines to
-Series” commands.<o:p></o:p></span></p>
+Series” commands.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Rewrote
-code that creates Loomis-wood graph windows (in the NewLWplot function).<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Rewrote
+code that creates Loomis-wood graph windows (in the NewLWplot function).
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Implemented
-an assignment structure.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Implemented
+an assignment structure.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-upper and lower state flags and note to assignments.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+upper and lower state flags and note to assignments.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-ListBox control to control bar.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+ListBox control to control bar.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-Create/Modify Comb waves to DoBandCoeffUpdate() function.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+Create/Modify Comb waves to DoBandCoeffUpdate() function.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-static GetFolders() function.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+static GetFolders() function.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-“Fit All” command.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+“Fit All” command.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-user enabled assignment function to “Extract Assignments” command.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+user enabled assignment function to “Extract Assignments” command.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>2.07<span
-style='mso-tab-count:1'>                                 </span>Reordered code
-and eliminated some old commented code.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                 Reordered code
+and eliminated some old commented code.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-GetPlotList(), GetPlotFolderList()<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+GetPlotList(), GetPlotFolderList()
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Implemented
-SeriesFit structure.<span style='mso-spacerun:yes'>  </span>Modified
-FetchSeries(), ViewSeries(), and FitSeries()<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Implemented
+SeriesFit structure.   Modified
+FetchSeries(), ViewSeries(), and FitSeries()
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Edit Band
-Constants is now Undoable via UndoFit().<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Edit Band
+Constants is now Undoable via UndoFit().
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
-CompareFunctions() and FunctionList2().<span style='mso-spacerun:yes'> 
-</span>Removed TestLWLabelProto() and LWLabelList()<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added
+CompareFunctions() and FunctionList2().  
+Removed TestLWLabelProto() and LWLabelList()
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
+style='mso-tab-count:1'>                                       Added
 optional flag parameter to GetLinesStruct(), and GetSeriesStruct().<span
-style='mso-spacerun:yes'>  </span>Removed GetLinesStruct2().<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  Removed GetLinesStruct2().
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>FIVEMAX_PEAKS_PER_PLOT
-can now be changed without recreating the Loomis-Wood plot<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       FIVEMAX_PEAKS_PER_PLOT
+can now be changed without recreating the Loomis-Wood plot
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added
+style='mso-tab-count:1'>                                       Added
 DoSeriesNameUpdate() and moved command that updates the Current Series popup
 from ChangeCurrentSeries() to DoSeriesNameUpdate().<span
-style='mso-spacerun:yes'>  </span>Now the popup updates when Series:Name is
-edited.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  Now the popup updates when Series:Name is
+edited.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Edited
-DeleteSeries().<span style='mso-spacerun:yes'>  </span>DeleteSeries() now uses
-SynchronizeLines2Series() simplifying the code.<span style='mso-spacerun:yes'> 
-</span>DeleteSeries() also goes through all plots and adjusts CurrentSeries as
-needed.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Edited
+DeleteSeries().   DeleteSeries() now uses
+SynchronizeLines2Series() simplifying the code.  
+DeleteSeries() also goes through all plots and adjusts CurrentSeries as
+needed.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Added a
-Colors wave to the Assignments folder.<o:p></o:p></span></p>
+style='mso-tab-count:1'>                                       Added a
+Colors wave to the Assignments folder.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'>2.08<span
-style='mso-tab-count:1'>                                 </span>Table Windows
-are now named.<span style='mso-spacerun:yes'>  </span>The name is the Data Set
+style='mso-tab-count:1'>                                 Table Windows
+are now named.   The name is the Data Set
 folder name + “_AL”, “_LL”, “_SL”, “_CS”, or “_CT”.<span
-style='mso-spacerun:yes'>  </span>Each call to a view function no longer
-creates a new window.<o:p></o:p></span></p>
+style='mso-spacerun:yes'>  Each call to a view function no longer
+creates a new window.
 
 <p class=KeyList><span style='mso-bidi-font-family:"Times New Roman"'><span
-style='mso-tab-count:1'>                                       </span>Fixed
-several problems relating to “backwards series” (d</span><span
-style='font-family:Symbol;mso-bidi-font-family:Symbol'>n</span> / d<i>m</i>
+style='mso-tab-count:1'>                                       Fixed
+several problems relating to “backwards series” (d<span
+style='font-family:Symbol;mso-bidi-font-family:Symbol'>n / d_m_
 &lt; 0).</p>
 
-<p class=KeyList><span style='mso-tab-count:1'>                                       </span>Killing
+<p class=KeyList>                                       Killing
 Loomis-Wood plot now attempts to delete the plot folder.<span
-style='mso-spacerun:yes'>  </span>This will quietly fail if the user has
+style='mso-spacerun:yes'>  This will quietly fail if the user has
 created any windows referencing the data in this folder.</p>
 
-<p class=KeyList><span style='mso-tab-count:1'>                                       </span>Implemented
+<p class=KeyList>                                       Implemented
 MatrixOp in several places for cleaner code.</p>
 
-<p class=KeyList><span style='mso-tab-count:1'>                                       </span>Changed
+<p class=KeyList>                                       Changed
 LWLabelProto(), and modified ExtractAssignments() accordingly.</p>
 
-<p class=KeyList><span style='mso-tab-count:1'>                                       </span>ExtractAssignments()
+<p class=KeyList>                                       ExtractAssignments()
 now remembers last used Assignment Function.</p>
 
-<p class=KeyList><span style='mso-tab-count:1'>                                       </span>Added
+<p class=KeyList>                                       Added
 ChangeRegions() function and modified DoBandCoeffUpdate().<span
-style='mso-spacerun:yes'>  </span>The Add-In now has a method to handle band
+style='mso-spacerun:yes'>  The Add-In now has a method to handle band
 heads.</p>
 
-<p class=KeyList><span style='mso-tab-count:1'>                                       </span>Added
+<p class=KeyList>                                       Added
 GetFitRes().</p>
 
-<p class=KeyList><span style='mso-tab-count:1'>                                       </span>Series
+<p class=KeyList>                                       Series
 with Shape= -1 are now hidden.</p>
 
 ## To Do List
